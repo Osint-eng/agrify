@@ -7,6 +7,7 @@ import {
   Moon,
   RefreshCw,
   RotateCcw,
+  Settings,
   Shield,
   Sun,
 } from 'lucide-react';
@@ -27,6 +28,8 @@ interface TopBarProps {
   darkMode: boolean;
   onToggleDarkMode: () => void;
   onOpenDrawer: () => void;
+  onOpenSettings: () => void;
+  activeAlertCount: number;
   userProfile: UserProfile;
   isBootstrapAdmin: boolean;
   onOpenRoleManager: () => void;
@@ -47,6 +50,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   darkMode,
   onToggleDarkMode,
   onOpenDrawer,
+  onOpenSettings,
+  activeAlertCount,
   userProfile,
   isBootstrapAdmin,
   onOpenRoleManager,
@@ -141,6 +146,30 @@ export const TopBar: React.FC<TopBarProps> = ({
           className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors shrink-0"
         >
           {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          title={
+            activeAlertCount > 0
+              ? `Alert settings (${activeAlertCount} active)`
+              : 'Alert threshold settings'
+          }
+          aria-label={
+            activeAlertCount > 0
+              ? `Open alert settings, ${activeAlertCount} active alerts`
+              : 'Open alert threshold settings'
+          }
+          className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors shrink-0"
+        >
+          <Settings className="w-4 h-4" aria-hidden="true" />
+          {activeAlertCount > 0 && (
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error ring-2 ring-light-surface-container-lowest dark:ring-dark-surface-container-lowest"
+            />
+          )}
         </button>
 
         <div className="h-6 w-px bg-light-outline-variant dark:bg-dark-outline-variant mx-1 hidden sm:block" />

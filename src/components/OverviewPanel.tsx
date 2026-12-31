@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -11,12 +11,13 @@ import {
   TrendingUp,
   Trophy,
 } from 'lucide-react';
-import { KpiTrendSeries, buildAllKpiTrends } from '../data/monthlyTrends';
+import { KpiMetricKey, KpiTrendSeries } from '../data/monthlyTrends';
 import {
   ALL_CROPS,
   ComputedMetrics,
   formatCr,
 } from '../data/portfolioData';
+import { PortfolioAlert } from '../lib/alertThresholds';
 import { TooltipHandler } from '../types';
 import { KpiSparkline, SparklinePolarity } from './KpiSparkline';
 import {
@@ -31,8 +32,11 @@ export type ExpandableChartId = 'grouped' | 'donut' | 'season' | 'heatmap';
 interface OverviewPanelProps {
   baseMetrics: ComputedMetrics;
   metrics: ComputedMetrics;
+  trends: Record<KpiMetricKey, KpiTrendSeries>;
+  alerts: PortfolioAlert[];
   darkMode?: boolean;
   loadingTrends?: boolean;
+  onOpenSettings: () => void;
   onTooltip: TooltipHandler;
   onLeave: () => void;
   onViewAllInsights: () => void;
@@ -41,8 +45,11 @@ interface OverviewPanelProps {
 
 export const OverviewPanel: React.FC<OverviewPanelProps> = ({
   metrics,
+  trends,
+  alerts,
   darkMode = false,
   loadingTrends = false,
+  onOpenSettings,
   onTooltip,
   onLeave,
   onViewAllInsights,
@@ -58,8 +65,8 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
 
   const topCrop = sortedByRoi[0];
   const lowCrop = sortedByRoi[sortedByRoi.length - 1];
-
-  const trends = useMemo(() => buildAllKpiTrends(metrics), [metrics]);
+  const marginAlertActive = alerts.some((a) => a.metric === 'margin');
+  const costAlertActive = alerts.some((a) => a.metric === 'cost');
 
   return (
     <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className="flex flex-col gap-6">
@@ -87,6 +94,38 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
         </div>
       </div>
 
+      {/* Compact threshold breach banner (quiet/hidden when all metrics are within limits) */}
+      {alerts.length > 0 && (
+        <div
+          role="alert"
+          className="rounded-xl border border-light-error/30 dark:border-dark-error/35 bg-light-error-container/50 dark:bg-dark-error-container/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 -mb-2"
+        >
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertTriangle
+              className="w-4 h-4 mt-0.5 text-light-error dark:text-dark-error shrink-0"
+              aria-hidden="true"
+            />
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs min-w-0">
+              {alerts.map((alert, idx) => (
+                <span key={alert.id} className="text-light-on-surface dark:text-dark-on-surface">
+                  {idx > 0 && <span className="opacity-40 mr-2">·</span>}
+                  <span className="font-semibold text-light-error dark:text-dark-error">
+                    {alert.title}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="text-xs font-semibold text-light-error dark:text-dark-error underline hover:opacity-80 shrink-0"
+          >
+            Adjust thresholds
+          </button>
+        </div>
+      )}
+
       {/* KPI Row: 5 core cards in one clean row on desktop */}
       <section aria-label="Key performance indicators" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
         {/* Hero Green Net Profit Card (slightly taller 40px sparkline) */}
@@ -95,6 +134,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
           trend={trends.profit}
           darkMode={darkMode}
           loading={loadingTrends}
+          alertActive={marginAlertActive}
         />
 
         <KpiCard
@@ -115,6 +155,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
           polarity="negative"
           darkMode={darkMode}
           loading={loadingTrends}
+          alertActive={costAlertActive}
           icon={Receipt}
           iconColor="text-light-on-surface-variant dark:text-dark-on-surface-variant"
         />
@@ -275,7 +316,8 @@ const HeroNetProfitCard: React.FC<{
   trend: KpiTrendSeries;
   darkMode: boolean;
   loading: boolean;
-}> = ({ value, trend, darkMode, loading }) => {
+  alertActive?: boolean;
+}> = ({ value, trend, darkMode, loading, alertActive = false }) => {
   const isFavorable = trend.direction === 'up';
   const isUnfavorable = trend.direction === 'down';
   const chipClass = isFavorable
@@ -285,7 +327,11 @@ const HeroNetProfitCard: React.FC<{
       : 'bg-white/12 text-white/85';
 
   return (
-    <article className="sm:col-span-2 lg:col-span-1 h-full min-w-0 rounded-xl bg-brand-green text-white border border-brand-green card-shadow flex flex-col gap-3">
+    <article
+      className={`sm:col-span-2 lg:col-span-1 h-full min-w-0 rounded-xl bg-brand-green text-white border card-shadow flex flex-col gap-3 ${
+        alertActive ? 'border-[#FFB4AC] ring-2 ring-[#FFB4AC]/55' : 'border-brand-green'
+      }`}
+    >
       <div className="px-3 pt-3.5 flex flex-col gap-1.5 min-w-0">
         <header className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-white/90 truncate">Net Profit</span>
@@ -323,9 +369,10 @@ const KpiCard: React.FC<{
   polarity: SparklinePolarity;
   darkMode: boolean;
   loading: boolean;
+  alertActive?: boolean;
   icon: React.ComponentType<{ className?: string }>;
   iconColor: string;
-}> = ({ label, value, trend, polarity, darkMode, loading, icon: Icon, iconColor }) => {
+}> = ({ label, value, trend, polarity, darkMode, loading, alertActive = false, icon: Icon, iconColor }) => {
   const isNeutral = polarity === 'neutral' || trend.direction === 'flat';
   const isGood = polarity === 'positive' ? trend.direction === 'up' : trend.direction === 'down';
 
@@ -336,7 +383,13 @@ const KpiCard: React.FC<{
       : 'bg-light-error-container/70 dark:bg-dark-error-container/50 text-light-error dark:text-dark-error';
 
   return (
-    <article className="h-full min-w-0 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant card-shadow flex flex-col gap-3">
+    <article
+      className={`h-full min-w-0 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border card-shadow flex flex-col gap-3 ${
+        alertActive
+          ? 'border-light-error/70 dark:border-dark-error/70 ring-2 ring-light-error/25 dark:ring-dark-error/25'
+          : 'border-light-outline-variant dark:border-dark-outline-variant'
+      }`}
+    >
       <div className="px-3 pt-3.5 flex flex-col gap-1.5 min-w-0">
         <header className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">

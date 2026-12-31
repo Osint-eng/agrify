@@ -7,6 +7,7 @@ import {
 } from 'firebase/auth';
 import { AlertCircle, CheckCircle2, FilterX, Loader2, RotateCcw, X } from 'lucide-react';
 import { AddFarmModal } from './components/AddFarmModal';
+import { AlertSettingsModal } from './components/AlertSettingsModal';
 import { AuthScreen } from './components/AuthScreen';
 import { ChartExpandModal } from './components/ChartExpandModal';
 import { CostsPanel } from './components/CostsPanel';
@@ -21,6 +22,7 @@ import { ScenariosPanel } from './components/ScenariosPanel';
 import { Sidebar } from './components/Sidebar';
 import { FloatingTooltip } from './components/Tooltip';
 import { TopBar } from './components/TopBar';
+import { buildAllKpiTrends } from './data/monthlyTrends';
 import {
   DEFAULT_SCENARIO_SLOTS,
   SCENARIOS,
@@ -29,6 +31,13 @@ import {
   createDefaultFilters,
   formatCr,
 } from './data/portfolioData';
+import {
+  AlertThresholds,
+  DEFAULT_ALERT_THRESHOLDS,
+  evaluatePortfolioAlerts,
+  loadAlertThresholds,
+  saveAlertThresholds,
+} from './lib/alertThresholds';
 import {
   UserProfile,
   clearFarmsCache,
@@ -109,6 +118,8 @@ export default function App() {
   const [addFarmOpen, setAddFarmOpen] = useState(false);
   const [csvUploadOpen, setCsvUploadOpen] = useState(false);
   const [roleManagerOpen, setRoleManagerOpen] = useState(false);
+  const [alertSettingsOpen, setAlertSettingsOpen] = useState(false);
+  const [alertThresholds, setAlertThresholds] = useState<AlertThresholds>(DEFAULT_ALERT_THRESHOLDS);
   const [toast, setToast] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<TooltipData>({
     visible: false,
@@ -142,6 +153,15 @@ export default function App() {
       // Ignore storage errors
     }
   }, [scenarioSlots]);
+
+  // Load saved alert thresholds for the active signed-in user
+  useEffect(() => {
+    if (!firebaseUser) {
+      setAlertThresholds(DEFAULT_ALERT_THRESHOLDS);
+      return;
+    }
+    setAlertThresholds(loadAlertThresholds(firebaseUser.uid));
+  }, [firebaseUser]);
 
   // Auth readiness listener
   useEffect(() => {
@@ -279,6 +299,13 @@ export default function App() {
         cohorts,
       ),
     [filters, maxRainfall, maxTemp, pricePct, yieldPct, costPct, areaPct, cohorts],
+  );
+
+  const kpiTrends = useMemo(() => buildAllKpiTrends(metrics), [metrics]);
+
+  const alertEvaluation = useMemo(
+    () => evaluatePortfolioAlerts(metrics, baseMetrics, kpiTrends, alertThresholds),
+    [metrics, baseMetrics, kpiTrends, alertThresholds],
   );
 
   const evalScenario = useCallback(
@@ -584,6 +611,8 @@ export default function App() {
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode((d) => !d)}
           onOpenDrawer={() => setDrawerOpen(true)}
+          onOpenSettings={() => setAlertSettingsOpen(true)}
+          activeAlertCount={alertEvaluation.alerts.length}
           userProfile={userProfile}
           isBootstrapAdmin={isBootstrapAdmin}
           onOpenRoleManager={() => setRoleManagerOpen(true)}
@@ -707,8 +736,11 @@ export default function App() {
                 <OverviewPanel
                   baseMetrics={baseMetrics}
                   metrics={metrics}
+                  trends={kpiTrends}
+                  alerts={alertEvaluation.alerts}
                   darkMode={darkMode}
                   loadingTrends={refreshing}
+                  onOpenSettings={() => setAlertSettingsOpen(true)}
                   onTooltip={handleTooltip}
                   onLeave={handleTooltipLeave}
                   onViewAllInsights={() => setActiveTab('insights')}
@@ -790,6 +822,20 @@ export default function App() {
         open={roleManagerOpen}
         onClose={() => setRoleManagerOpen(false)}
         onNotify={(msg) => setToast(msg)}
+      />
+      <AlertSettingsModal
+        open={alertSettingsOpen}
+        thresholds={alertThresholds}
+        metrics={metrics}
+        baseMetrics={baseMetrics}
+        trends={kpiTrends}
+        onClose={() => setAlertSettingsOpen(false)}
+        onSave={(next) => {
+          const saved = saveAlertThresholds(next, firebaseUser.uid);
+          setAlertThresholds(saved);
+          setAlertSettingsOpen(false);
+          setToast('Saved custom alert thresholds.');
+        }}
       />
     </div>
   );
