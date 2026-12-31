@@ -97,10 +97,10 @@ export const CostsPanel: React.FC<CostsPanelProps> = ({
         <article className="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-6 card-shadow flex flex-col gap-4">
           <header>
             <h2 className="font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
-              Cost per Hectare by Crop
+              Cost per Acre by Crop
             </h2>
             <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
-              Stacked input expense per hectare (₹/ha) across all 5 cost heads
+              Stacked input expense per acre (₹/ac) across all 5 cost heads
             </p>
           </header>
           <CostPerHectareStackedChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} />

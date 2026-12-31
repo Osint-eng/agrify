@@ -1,4 +1,4 @@
-import { ComputedMetrics, formatCr } from './portfolioData';
+import { ComputedMetrics, formatCr, haToAcres, yieldPerHaToAcre } from './portfolioData';
 
 export type KpiMetricKey =
   | 'farms'
@@ -210,7 +210,7 @@ export function buildAllKpiTrends(
     area: buildSeries(
       labels,
       areaVals,
-      (v) => `${Math.round(v).toLocaleString('en-IN')} ha`,
+      (v) => `${Math.round(haToAcres(v)).toLocaleString('en-IN')} ac`,
       'pct',
     ),
     production: buildSeries(
@@ -219,7 +219,12 @@ export function buildAllKpiTrends(
       (v) => `${(v / 1e5).toFixed(1)} lakh t`,
       'pct',
     ),
-    productivity: buildSeries(labels, yieldVals, (v) => `${v.toFixed(1)} t/ha`, 'pct'),
+    productivity: buildSeries(
+      labels,
+      yieldVals,
+      (v) => `${yieldPerHaToAcre(v).toFixed(1)} t/ac`,
+      'pct',
+    ),
     cost: buildSeries(labels, costVals, (v) => formatCr(v), 'pct'),
     revenue: buildSeries(labels, revVals, (v) => formatCr(v), 'pct'),
     profit: buildSeries(labels, profitVals, (v) => formatCr(v), 'pct'),

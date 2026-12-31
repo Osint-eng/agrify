@@ -7,6 +7,7 @@ import {
   CROPS,
   ComputedMetrics,
   formatCr,
+  haToAcres,
 } from '../data/portfolioData';
 import { TooltipHandler } from '../types';
 
@@ -17,6 +18,30 @@ interface ChartProps {
   expanded?: boolean;
 }
 
+function computeNiceScale(minVal: number, maxVal: number, targetIntervals = 4) {
+  const safeMin = Math.min(0, minVal);
+  const safeMax = Math.max(1, maxVal);
+  const range = Math.max(1, safeMax - safeMin);
+  const roughStep = range / targetIntervals;
+  const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+  const norm = roughStep / mag;
+  const niceNorm =
+    norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : norm <= 7.5 ? 7.5 : 10;
+  const step = niceNorm * mag;
+  const niceMin = Math.floor(safeMin / step) * step;
+  const niceMax = Math.ceil(safeMax / step) * step;
+  const ticks: number[] = [];
+  for (let v = niceMin; v <= niceMax + step * 0.001; v += step) {
+    ticks.push(Math.round(v * 100) / 100);
+  }
+  return { niceMin, niceMax, ticks };
+}
+
+function formatAxisCr(val: number): string {
+  const rounded = Math.abs(val) < 1 && val !== 0 ? val.toFixed(1) : Math.round(val).toString();
+  return val < 0 ? `-₹${Math.abs(Number(rounded))}` : `₹${rounded}`;
+}
+
 export const RevenueCostProfitChart: React.FC<ChartProps> = ({
   metrics,
   onTooltip,
@@ -24,11 +49,6 @@ export const RevenueCostProfitChart: React.FC<ChartProps> = ({
   expanded = false,
 }) => {
   const cropList = ALL_CROPS.map((k) => metrics.byCrop[k]).filter((c) => c.farms > 0);
-  const maxMetric = Math.max(
-    1,
-    ...cropList.map((c) => Math.max(c.revenue, c.cost, Math.abs(c.profit))),
-  );
-  const maxHeight = expanded ? 220 : 124;
 
   if (cropList.length === 0) {
     return (
@@ -38,54 +58,221 @@ export const RevenueCostProfitChart: React.FC<ChartProps> = ({
     );
   }
 
-  return (
-    <div className="flex-1 flex flex-col justify-end">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 items-end pt-4">
-        {cropList.map((c) => {
-          const revH = Math.max(6, Math.round((c.revenue / maxMetric) * maxHeight));
-          const costH = Math.max(6, Math.round((c.cost / maxMetric) * maxHeight));
-          const profH = Math.max(6, Math.round((Math.max(0, c.profit) / maxMetric) * maxHeight));
-          const cropMeta = CROPS[c.crop];
-          const barWidth = expanded ? 'w-5' : 'w-3.5';
+  const valuesCr = cropList.flatMap((c) => [c.revenue / 1e7, c.cost / 1e7, c.profit / 1e7]);
+  const rawMin = Math.min(0, ...valuesCr);
+  const rawMax = Math.max(1, ...valuesCr);
+  const { niceMin, niceMax, ticks } = computeNiceScale(rawMin, rawMax, expanded ? 5 : 4);
+  const span = Math.max(1, niceMax - niceMin);
 
+  const vw = expanded ? 760 : 560;
+  const vh = expanded ? 344 : 272;
+  const plotLeft = expanded ? 74 : 64;
+  const plotRight = vw - 16;
+  const plotTop = expanded ? 28 : 24;
+  const plotBottom = expanded ? 262 : 200;
+  const plotW = plotRight - plotLeft;
+  const plotH = plotBottom - plotTop;
+
+  const yOf = (valCr: number) => plotBottom - ((valCr - niceMin) / span) * plotH;
+  const yZero = yOf(0);
+
+  const groupSlot = plotW / cropList.length;
+  const barW = Math.min(expanded ? 28 : 17, Math.max(10, Math.floor((groupSlot * 0.66) / 3)));
+  const barGap = expanded ? 5 : 3;
+  const clusterW = barW * 3 + barGap * 2;
+  const midY = (plotTop + plotBottom) / 2;
+
+  return (
+    <div className="flex-1 flex flex-col justify-center w-full overflow-x-auto">
+      <svg
+        viewBox={`0 0 ${vw} ${vh}`}
+        className={`w-full h-auto block ${expanded ? 'min-w-[540px]' : 'min-w-[440px]'}`}
+        role="img"
+        aria-label="Grouped bar chart comparing Revenue, Cost, and Net Profit in ₹ Cr by crop"
+      >
+        {/* Rotated Y-axis label */}
+        <text
+          x={14}
+          y={midY}
+          textAnchor="middle"
+          transform={`rotate(-90 14 ${midY})`}
+          className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-medium text-[10px]"
+        >
+          Amount (₹ Cr)
+        </text>
+
+        {/* Horizontal gridlines & Y-axis tick values */}
+        {ticks.map((tick) => {
+          const y = yOf(tick);
+          const isZero = tick === 0;
           return (
-            <div key={c.crop} className="flex flex-col items-center gap-1.5 group">
-              <span className="text-xs font-medium font-mono tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                {(c.revenue / 1e7).toFixed(0)} Cr
-              </span>
-              <div
-                className="flex items-end gap-1"
-                style={{ height: `${maxHeight + 6}px` }}
+            <g key={`tick-${tick}`}>
+              <line
+                x1={plotLeft}
+                y1={y}
+                x2={plotRight}
+                y2={y}
+                stroke="currentColor"
+                strokeOpacity={isZero ? 0.28 : 0.12}
+                strokeDasharray={isZero ? undefined : '3 3'}
+                strokeWidth="1"
+              />
+              <text
+                x={plotLeft - 7}
+                y={y + 3.5}
+                textAnchor="end"
+                className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[10px] tabular-nums"
               >
-                <div
-                  className={`${barWidth} rounded-t bg-brand-green transition-all duration-200 hover:brightness-110 cursor-pointer`}
-                  style={{ height: `${revH}px` }}
-                  onMouseMove={(e) => onTooltip(`${c.crop} Revenue`, formatCr(c.revenue), '#1B5E20', e)}
-                  onMouseLeave={onLeave}
-                />
-                <div
-                  className={`${barWidth} rounded-t bg-delta-negative transition-all duration-200 hover:brightness-110 cursor-pointer`}
-                  style={{ height: `${costH}px` }}
-                  onMouseMove={(e) => onTooltip(`${c.crop} Cost`, formatCr(c.cost), '#C62828', e)}
-                  onMouseLeave={onLeave}
-                />
-                <div
-                  className={`${barWidth} rounded-t bg-accent-lime transition-all duration-200 hover:brightness-110 cursor-pointer`}
-                  style={{ height: `${profH}px` }}
-                  onMouseMove={(e) => onTooltip(`${c.crop} Net Profit`, formatCr(c.profit), '#7CB342', e)}
-                  onMouseLeave={onLeave}
-                />
-              </div>
-              <div className="flex items-center gap-1.5 pt-1 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 w-full justify-center">
-                <span className={`w-2 h-2 rounded-full shrink-0 ${cropMeta.bgClass}`} />
-                <span className="text-xs font-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                  {c.crop}
-                </span>
-              </div>
-            </div>
+                {formatAxisCr(tick)}
+              </text>
+            </g>
           );
         })}
-      </div>
+
+        {/* Vertical Y-axis line */}
+        <line
+          x1={plotLeft}
+          y1={plotTop}
+          x2={plotLeft}
+          y2={plotBottom}
+          stroke="currentColor"
+          strokeOpacity="0.22"
+          strokeWidth="1"
+        />
+
+        {/* Crop clusters */}
+        {cropList.map((c, idx) => {
+          const cx = plotLeft + groupSlot * (idx + 0.5);
+          const startX = cx - clusterW / 2;
+          const cropMeta = CROPS[c.crop];
+
+          const series = [
+            {
+              key: 'rev',
+              short: expanded ? 'Rev' : 'R',
+              label: `${c.crop} Revenue`,
+              raw: c.revenue,
+              valCr: c.revenue / 1e7,
+              barClass: 'fill-[#1B5E20] dark:fill-[#4CAF50]',
+              labelClass: 'fill-[#1B5E20] dark:fill-[#81C784]',
+              tipColor: '#1B5E20',
+            },
+            {
+              key: 'cost',
+              short: expanded ? 'Cost' : 'C',
+              label: `${c.crop} Cost`,
+              raw: c.cost,
+              valCr: c.cost / 1e7,
+              barClass: 'fill-[#C62828] dark:fill-[#EF5350]',
+              labelClass: 'fill-[#C62828] dark:fill-[#EF9A9A]',
+              tipColor: '#C62828',
+            },
+            {
+              key: 'prof',
+              short: expanded ? 'Prof' : 'P',
+              label: `${c.crop} Net Profit`,
+              raw: c.profit,
+              valCr: c.profit / 1e7,
+              barClass: 'fill-[#7CB342] dark:fill-[#9CCC65]',
+              labelClass: 'fill-[#558B2F] dark:fill-[#C5E1A5]',
+              tipColor: '#7CB342',
+            },
+          ];
+
+          return (
+            <g key={c.crop}>
+              {series.map((s, sIdx) => {
+                const bx = startX + sIdx * (barW + barGap);
+                const valY = yOf(s.valCr);
+                const isNeg = s.valCr < 0;
+                const barH = Math.max(2, Math.abs(yZero - valY));
+                const by = isNeg ? yZero : valY;
+                const disp =
+                  Math.abs(s.valCr) < 1 && s.valCr !== 0
+                    ? s.valCr.toFixed(1)
+                    : Math.round(s.valCr).toString();
+                const valueY = isNeg ? by + barH + 10 : Math.max(12, by - 5);
+
+                return (
+                  <g key={s.key}>
+                    <rect
+                      x={bx}
+                      y={by}
+                      width={barW}
+                      height={barH}
+                      rx={2}
+                      className={`${s.barClass} transition-opacity duration-150 hover:opacity-85 cursor-pointer`}
+                      onMouseMove={(e) => onTooltip(s.label, formatCr(s.raw), s.tipColor, e)}
+                      onMouseLeave={onLeave}
+                    />
+                    <text
+                      x={bx + barW / 2}
+                      y={valueY}
+                      textAnchor="middle"
+                      className={`fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono tabular-nums pointer-events-none ${
+                        expanded ? 'text-[9.5px]' : 'text-[8px]'
+                      }`}
+                    >
+                      {disp}
+                    </text>
+                    <text
+                      x={bx + barW / 2}
+                      y={plotBottom + (expanded ? 14 : 13)}
+                      textAnchor="middle"
+                      className={`font-semibold pointer-events-none ${s.labelClass} ${
+                        expanded ? 'text-[9.5px]' : 'text-[8.5px]'
+                      }`}
+                    >
+                      {s.short}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Subtle group underline separating bars from crop name */}
+              <line
+                x1={startX - 2}
+                y1={plotBottom + (expanded ? 21 : 19)}
+                x2={startX + clusterW + 2}
+                y2={plotBottom + (expanded ? 21 : 19)}
+                stroke="currentColor"
+                strokeOpacity="0.16"
+                strokeWidth="1"
+              />
+
+              {/* Crop color dot & name */}
+              <circle
+                cx={cx - c.crop.length * (expanded ? 3.2 : 2.7) - (expanded ? 4 : 3)}
+                cy={plotBottom + (expanded ? 35 : 32)}
+                r={expanded ? 3.5 : 3}
+                style={{ fill: cropMeta.color }}
+              />
+              <text
+                x={cx + (expanded ? 4 : 3.5)}
+                y={plotBottom + (expanded ? 39 : 35.5)}
+                textAnchor="middle"
+                className={`fill-light-on-surface dark:fill-dark-on-surface font-medium ${
+                  expanded ? 'text-[12px]' : 'text-[10.5px]'
+                }`}
+              >
+                {c.crop}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Bottom X-axis title */}
+        <text
+          x={(plotLeft + plotRight) / 2}
+          y={vh - (expanded ? 12 : 10)}
+          textAnchor="middle"
+          className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-medium text-[10px]"
+        >
+          {expanded
+            ? 'Crop (Comparing Revenue, Cost & Net Profit in ₹ Cr)'
+            : 'Crop · R = Revenue · C = Cost · P = Net Profit (₹ Cr)'}
+        </text>
+      </svg>
     </div>
   );
 };
@@ -213,18 +400,20 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
 }) => {
   const seasonData = ALL_SEASONS.map((s) => {
     const d = metrics.bySeason[s];
+    const acres = haToAcres(d.area);
     return {
       season: s,
       profitCr: d.profit / 1e7,
-      yieldTHa: d.area > 0 ? d.tonnes / d.area : 0,
+      yieldTAc: acres > 0 ? d.tonnes / acres : 0,
     };
   });
 
   const maxProfCr = Math.max(10, ...seasonData.map((d) => Math.max(0, d.profitCr)));
-  const maxYield = Math.max(5, ...seasonData.map((d) => d.yieldTHa));
-  const xs = [72, 200, 328];
+  const maxYield = Math.max(2, ...seasonData.map((d) => d.yieldTAc));
+  const xs = [104, 224, 344];
   const topY = 26;
   const botY = 136;
+  const midY = (topY + botY) / 2;
 
   const profPts = seasonData.map((d, i) => ({
     x: xs[i],
@@ -236,8 +425,8 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
 
   const yldPts = seasonData.map((d, i) => ({
     x: xs[i],
-    y: botY - (d.yieldTHa / maxYield) * (botY - topY),
-    val: `${d.yieldTHa.toFixed(1)} t/ha`,
+    y: botY - (d.yieldTAc / maxYield) * (botY - topY),
+    val: `${d.yieldTAc.toFixed(1)} t/ac`,
     label: d.season,
   }));
 
@@ -247,34 +436,55 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
   return (
     <div className="flex-1 flex items-center">
       <svg
-        viewBox="0 0 400 175"
-        className={`w-full ${expanded ? 'h-72' : 'h-48'}`}
+        viewBox="0 0 448 194"
+        className={`w-full ${expanded ? 'h-72' : 'h-52'}`}
         role="img"
         aria-label="Profit and productivity by season"
       >
+        {/* Left Y-axis title */}
+        <text
+          x="13"
+          y={midY}
+          textAnchor="middle"
+          transform={`rotate(-90 13 ${midY})`}
+          className="fill-brand-green dark:fill-dark-primary font-medium text-[9.5px]"
+        >
+          Net Profit (₹ Cr)
+        </text>
+        {/* Right Y-axis title */}
+        <text
+          x="435"
+          y={midY}
+          textAnchor="middle"
+          transform={`rotate(90 435 ${midY})`}
+          className="fill-crop-wheat font-medium text-[9.5px]"
+        >
+          Yield (t/ac)
+        </text>
+
         <line
-          x1="44"
+          x1="64"
           y1={botY}
-          x2="356"
+          x2="384"
           y2={botY}
           stroke="currentColor"
-          strokeOpacity="0.2"
+          strokeOpacity="0.22"
           strokeWidth="1"
         />
         <line
-          x1="44"
-          y1={(topY + botY) / 2}
-          x2="356"
-          y2={(topY + botY) / 2}
+          x1="64"
+          y1={midY}
+          x2="384"
+          y2={midY}
           stroke="currentColor"
           strokeOpacity="0.12"
           strokeDasharray="3 3"
           strokeWidth="1"
         />
         <line
-          x1="44"
+          x1="64"
           y1={topY}
-          x2="356"
+          x2="384"
           y2={topY}
           stroke="currentColor"
           strokeOpacity="0.12"
@@ -282,7 +492,7 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
           strokeWidth="1"
         />
         <text
-          x="36"
+          x="56"
           y={topY + 4}
           textAnchor="end"
           className="fill-brand-green dark:fill-dark-primary font-mono text-[10px] tabular-nums"
@@ -290,7 +500,15 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
           ₹{Math.round(maxProfCr)}
         </text>
         <text
-          x="36"
+          x="56"
+          y={midY + 4}
+          textAnchor="end"
+          className="fill-brand-green/80 dark:fill-dark-primary/80 font-mono text-[10px] tabular-nums"
+        >
+          ₹{Math.round(maxProfCr / 2)}
+        </text>
+        <text
+          x="56"
           y={botY + 3}
           textAnchor="end"
           className="fill-brand-green dark:fill-dark-primary font-mono text-[10px] tabular-nums"
@@ -298,7 +516,7 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
           ₹0
         </text>
         <text
-          x="364"
+          x="392"
           y={topY + 4}
           textAnchor="start"
           className="fill-crop-wheat font-mono text-[10px] tabular-nums"
@@ -306,7 +524,15 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
           {maxYield.toFixed(0)}
         </text>
         <text
-          x="364"
+          x="392"
+          y={midY + 4}
+          textAnchor="start"
+          className="fill-crop-wheat/80 font-mono text-[10px] tabular-nums"
+        >
+          {(maxYield / 2).toFixed(1)}
+        </text>
+        <text
+          x="392"
           y={botY + 3}
           textAnchor="start"
           className="fill-crop-wheat font-mono text-[10px] tabular-nums"
@@ -373,13 +599,23 @@ export const SeasonDualLineChart: React.FC<ChartProps> = ({
           <text
             key={`lbl-${p.label}`}
             x={p.x}
-            y="164"
+            y="162"
             textAnchor="middle"
             className="fill-light-on-surface dark:fill-dark-on-surface font-medium text-[11px]"
           >
             {p.label}
           </text>
         ))}
+
+        {/* Bottom X-axis title */}
+        <text
+          x="224"
+          y="182"
+          textAnchor="middle"
+          className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-medium text-[10px]"
+        >
+          Cropping Season
+        </text>
       </svg>
     </div>
   );

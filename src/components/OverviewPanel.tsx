@@ -16,6 +16,8 @@ import {
   ALL_CROPS,
   ComputedMetrics,
   formatCr,
+  haToAcres,
+  yieldPerHaToAcre,
 } from '../data/portfolioData';
 import { PortfolioAlert } from '../lib/alertThresholds';
 import { TooltipHandler } from '../types';
@@ -55,7 +57,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
   onViewAllInsights,
   onExpandChart,
 }) => {
-  const areaStr = `${Math.round(metrics.totalArea).toLocaleString('en-IN')} ha`;
+  const areaStr = `${Math.round(haToAcres(metrics.totalArea)).toLocaleString('en-IN')} ac`;
   const cropList = ALL_CROPS.map((k) => metrics.byCrop[k]).filter((c) => c.farms > 0);
   const sortedByRoi = [...cropList].sort((a, b) => {
     const ra = a.cost > 0 ? a.profit / a.cost : 0;
@@ -173,7 +175,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
 
         <KpiCard
           label="Avg Productivity"
-          value={`${metrics.avgYield.toFixed(1)} t/ha`}
+          value={`${yieldPerHaToAcre(metrics.avgYield).toFixed(1)} t/ac`}
           trend={trends.productivity}
           polarity="positive"
           darkMode={darkMode}
@@ -191,10 +193,10 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
           info="Grouped comparison of gross revenue, production cost, and net profit in ₹ Cr"
           onExpand={() => onExpandChart('grouped')}
           legend={
-            <div className="flex flex-wrap items-center gap-4">
-              <LegendItem color="bg-brand-green" label="Revenue" />
-              <LegendItem color="bg-delta-negative" label="Cost" />
-              <LegendItem color="bg-accent-lime" label="Profit" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <LegendItem color="bg-[#1B5E20] dark:bg-[#4CAF50]" label="R · Revenue" />
+              <LegendItem color="bg-[#C62828] dark:bg-[#EF5350]" label="C · Cost" />
+              <LegendItem color="bg-[#7CB342] dark:bg-[#9CCC65]" label="P · Net Profit" />
             </div>
           }
         >
@@ -212,8 +214,8 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
 
         <ChartCard
           title="Profit & Productivity by Season"
-          subtitle="Dual axis: Net Profit (₹ Cr) vs Avg Productivity (t/ha)"
-          info="Dual-axis comparison of net profit (₹ Cr) and average yield (t/ha) across Kharif, Rabi, and Zaid"
+          subtitle="Dual axis: Net Profit (₹ Cr) vs Avg Productivity (t/ac)"
+          info="Dual-axis comparison of net profit (₹ Cr) and average yield (t/ac) across Kharif, Rabi, and Zaid"
           onExpand={() => onExpandChart('season')}
           legend={
             <div className="flex flex-wrap items-center gap-4">
@@ -223,7 +225,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 <span className="w-3.5 h-0.5 bg-crop-wheat inline-block" />
-                Productivity (t/ha, right)
+                Productivity (t/ac, right)
               </span>
             </div>
           }

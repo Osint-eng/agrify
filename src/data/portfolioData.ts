@@ -142,6 +142,24 @@ export interface ComputedMetrics {
   byCropRegion: Record<CropName, Record<RegionName, { revenue: number; cost: number; profit: number; farms: number }>>;
 }
 
+export const HA_TO_ACRES = 2.47105;
+
+export function haToAcres(ha: number): number {
+  return ha * HA_TO_ACRES;
+}
+
+export function acresToHa(acres: number): number {
+  return acres / HA_TO_ACRES;
+}
+
+export function yieldPerHaToAcre(yieldPerHa: number): number {
+  return yieldPerHa / HA_TO_ACRES;
+}
+
+export function costPerHaToAcre(costPerHa: number): number {
+  return costPerHa / HA_TO_ACRES;
+}
+
 export function formatCr(rupees: number): string {
   const cr = rupees / 1e7;
   if (Math.abs(cr) >= 1 || cr === 0) {

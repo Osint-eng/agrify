@@ -21,7 +21,7 @@ const CHART_META: Record<ExpandableChartId, { title: string; subtitle: string }>
   },
   season: {
     title: 'Profit & Productivity by Season',
-    subtitle: 'Dual axis: Net Profit (₹ Cr) vs Avg Productivity (t/ha)',
+    subtitle: 'Dual axis: Net Profit (₹ Cr) vs Avg Productivity (t/ac)',
   },
   heatmap: {
     title: 'ROI Heatmap by Crop & Region',
@@ -79,15 +79,43 @@ export const ChartExpandModal: React.FC<{
           </button>
         </header>
 
-        <div className="min-h-[300px] flex flex-col justify-center">
+        <div className="min-h-[300px] flex flex-col justify-center gap-4">
           {chartId === 'grouped' && (
-            <RevenueCostProfitChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />
+            <>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#1B5E20] dark:bg-[#4CAF50]" />
+                  Rev · Revenue (₹ Cr)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#C62828] dark:bg-[#EF5350]" />
+                  Cost · Total Cost (₹ Cr)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#7CB342] dark:bg-[#9CCC65]" />
+                  Prof · Net Profit (₹ Cr)
+                </span>
+              </div>
+              <RevenueCostProfitChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />
+            </>
           )}
           {chartId === 'donut' && (
             <CostBreakdownDonut metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />
           )}
           {chartId === 'season' && (
-            <SeasonDualLineChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />
+            <>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-3.5 h-0.5 bg-brand-green dark:bg-dark-primary inline-block" />
+                  Net Profit (₹ Cr, left axis)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-3.5 h-0.5 bg-crop-wheat inline-block" />
+                  Productivity (t/ac, right axis)
+                </span>
+              </div>
+              <SeasonDualLineChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />
+            </>
           )}
           {chartId === 'heatmap' && (
             <RoiHeatmapChart metrics={metrics} onTooltip={onTooltip} onLeave={onLeave} expanded />

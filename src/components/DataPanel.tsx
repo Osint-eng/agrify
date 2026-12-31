@@ -9,7 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { CROPS } from '../data/portfolioData';
+import { CROPS, haToAcres, yieldPerHaToAcre } from '../data/portfolioData';
 import { FarmDataRow } from '../types';
 
 const COLUMNS: Array<{ key: keyof FarmDataRow; label: string; align: 'left' | 'right' }> = [
@@ -20,10 +20,10 @@ const COLUMNS: Array<{ key: keyof FarmDataRow; label: string; align: 'left' | 'r
   { key: 'district', label: 'District', align: 'left' },
   { key: 'farmer', label: 'Farmer Type', align: 'left' },
   { key: 'soil', label: 'Soil Type', align: 'left' },
-  { key: 'area', label: 'Area (ha)', align: 'right' },
+  { key: 'area', label: 'Area (ac)', align: 'right' },
   { key: 'rainfall', label: 'Rainfall (mm)', align: 'right' },
   { key: 'temp', label: 'Temp (°C)', align: 'right' },
-  { key: 'yield', label: 'Yield (t/ha)', align: 'right' },
+  { key: 'yield', label: 'Yield (t/ac)', align: 'right' },
   { key: 'tonnes', label: 'Production (t)', align: 'right' },
   { key: 'price', label: 'Price (₹/t)', align: 'right' },
   { key: 'revenue', label: 'Revenue (₹)', align: 'right' },
@@ -278,10 +278,10 @@ export const DataPanel: React.FC<DataPanelProps> = ({
                       <td className="py-2 px-3 text-xs">{r.district}</td>
                       <td className="py-2 px-3 text-xs">{r.farmer}</td>
                       <td className="py-2 px-3 text-xs">{r.soil}</td>
-                      <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{r.area.toFixed(1)}</td>
+                      <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{haToAcres(r.area).toFixed(1)}</td>
                       <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{r.rainfall}</td>
                       <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{r.temp}</td>
-                      <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{r.yield.toFixed(1)}</td>
+                      <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{yieldPerHaToAcre(r.yield).toFixed(1)}</td>
                       <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">{r.tonnes.toFixed(1)}</td>
                       <td className="py-2 px-3 text-xs font-mono tabular-nums text-right">
                         ₹{Math.round(r.price).toLocaleString('en-IN')}

@@ -5,6 +5,7 @@ import {
   COST_CATEGORIES,
   ComputedMetrics,
   formatCr,
+  haToAcres,
 } from '../data/portfolioData';
 import { TooltipHandler } from '../types';
 
@@ -110,9 +111,12 @@ export const CostPerHectareStackedChart: React.FC<{
   onLeave: () => void;
 }> = ({ metrics, onTooltip, onLeave }) => {
   const cropList = ALL_CROPS.map((k) => metrics.byCrop[k]).filter((c) => c.farms > 0);
-  const maxCostHa = Math.max(
+  const maxCostAc = Math.max(
     1,
-    ...cropList.map((c) => (c.area > 0 ? c.cost / c.area : 0)),
+    ...cropList.map((c) => {
+      const acres = haToAcres(c.area);
+      return acres > 0 ? c.cost / acres : 0;
+    }),
   );
 
   if (cropList.length === 0) {
@@ -126,8 +130,9 @@ export const CostPerHectareStackedChart: React.FC<{
   return (
     <div className="flex flex-col gap-3">
       {cropList.map((c) => {
-        const costHa = c.area > 0 ? c.cost / c.area : 0;
-        const totalW = Math.max(10, Math.round((costHa / maxCostHa) * 100));
+        const acres = haToAcres(c.area);
+        const costAc = acres > 0 ? c.cost / acres : 0;
+        const totalW = Math.max(10, Math.round((costAc / maxCostAc) * 100));
         return (
           <div key={c.crop} className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
@@ -135,13 +140,13 @@ export const CostPerHectareStackedChart: React.FC<{
                 {c.crop}
               </span>
               <span className="text-xs font-mono tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                ₹{Math.round(costHa).toLocaleString('en-IN')}/ha
+                ₹{Math.round(costAc).toLocaleString('en-IN')}/ac
               </span>
             </div>
             <div className="w-full h-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden flex">
               {COST_CATEGORIES.map((cat) => {
                 const segW = totalW * cat.share;
-                const segCostHa = costHa * cat.share;
+                const segCostAc = costAc * cat.share;
                 return (
                   <div
                     key={cat.name}
@@ -150,7 +155,7 @@ export const CostPerHectareStackedChart: React.FC<{
                     onMouseMove={(e) =>
                       onTooltip(
                         `${c.crop} · ${cat.name}`,
-                        `₹${Math.round(segCostHa).toLocaleString('en-IN')}/ha (${Math.round(cat.share * 100)}%)`,
+                        `₹${Math.round(segCostAc).toLocaleString('en-IN')}/ac (${Math.round(cat.share * 100)}%)`,
                         cat.color,
                         e,
                       )

@@ -12,6 +12,7 @@ import {
   COST_CATEGORIES,
   ComputedMetrics,
   formatCr,
+  haToAcres,
 } from '../data/portfolioData';
 import { InsightType } from '../types';
 
@@ -137,7 +138,8 @@ export const InsightsPanel: React.FC<InsightsPanelProps> = ({
               {cropList.map((c) => {
                 const bePrice = c.tonnes > 0 ? c.cost / c.tonnes : 0;
                 const actPrice = c.tonnes > 0 ? c.revenue / c.tonnes : 1;
-                const beYield = c.area > 0 && actPrice > 0 ? c.cost / c.area / actPrice : 0;
+                const acres = haToAcres(c.area);
+                const beYield = acres > 0 && actPrice > 0 ? c.cost / acres / actPrice : 0;
                 const safety = c.revenue > 0 ? ((c.revenue - c.cost) / c.revenue) * 100 : 0;
                 return (
                   <tr key={c.crop}>
@@ -148,7 +150,7 @@ export const InsightsPanel: React.FC<InsightsPanelProps> = ({
                       ₹{Math.round(bePrice).toLocaleString('en-IN')}/t
                     </td>
                     <td className="py-1.5 px-2 text-xs font-mono tabular-nums text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {beYield.toFixed(1)} t/ha
+                      {beYield.toFixed(1)} t/ac
                     </td>
                     <td className="py-1.5 px-2">
                       <div className="flex items-center gap-2">

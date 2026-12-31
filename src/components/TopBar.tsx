@@ -11,7 +11,7 @@ import {
   Shield,
   Sun,
 } from 'lucide-react';
-import { SCENARIOS } from '../data/portfolioData';
+import { SCENARIOS, haToAcres } from '../data/portfolioData';
 import { UserProfile } from '../lib/farmService';
 
 interface TopBarProps {
@@ -72,7 +72,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           Agrify
         </h1>
         <span className="hidden xl:inline text-xs font-mono tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
-          {totalFarms.toLocaleString('en-IN')} farms · {Math.round(totalArea).toLocaleString('en-IN')} ha
+          {totalFarms.toLocaleString('en-IN')} farms · {Math.round(haToAcres(totalArea)).toLocaleString('en-IN')} ac
         </span>
       </div>
 

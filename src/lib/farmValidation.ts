@@ -4,6 +4,7 @@ import {
   ALL_REGIONS,
   ALL_SEASONS,
   ALL_SOILS,
+  acresToHa,
 } from '../data/portfolioData';
 import { CropName, FarmerType, RegionName, SeasonName, SoilType } from '../types';
 
@@ -135,7 +136,7 @@ export function validateAndComputeFarm(
     return val;
   };
 
-  const area = checkNonNeg(input.area, 'Area (ha)', 0.01, 1000000);
+  const area = checkNonNeg(input.area, 'Area', 0.01, 1000000);
   const rainfall = checkNonNeg(input.rainfall, 'Rainfall (mm)', 0, 10000);
 
   let temp = 0;
@@ -244,6 +245,10 @@ const HEADER_ALIASES: Record<string, keyof FarmInput> = {
   farms: 'farmCount',
   area: 'area',
   area_ha: 'area',
+  area_ac: 'area',
+  area_acre: 'area',
+  area_acres: 'area',
+  acres: 'area',
   rainfall: 'rainfall',
   rainfall_mm: 'rainfall',
   temp: 'temp',
@@ -314,8 +319,12 @@ export function parseFarmCsv(csvText: string): CsvParseResult {
   }
 
   const rawHeaders = splitCsvLine(lines[0]);
-  const mappedFields: Array<keyof FarmInput | null> = rawHeaders.map(
-    (h) => HEADER_ALIASES[normalizeHeader(h)] ?? null,
+  const normalizedHeaders = rawHeaders.map((h) => normalizeHeader(h));
+  const areaIsAcres = normalizedHeaders.some(
+    (h) => h === 'area_ac' || h === 'area_acre' || h === 'area_acres' || h === 'acres',
+  );
+  const mappedFields: Array<keyof FarmInput | null> = normalizedHeaders.map(
+    (h) => HEADER_ALIASES[h] ?? null,
   );
 
   const validRecords: ComputedFarmRecord[] = [];
@@ -329,8 +338,10 @@ export function parseFarmCsv(csvText: string): CsvParseResult {
     mappedFields.forEach((field, colIdx) => {
       if (!field) return;
       const val = cells[colIdx];
-      if (
-        field === 'area' ||
+      if (field === 'area') {
+        const parsed = parseStrictNumber(val);
+        input.area = areaIsAcres && Number.isFinite(parsed) ? acresToHa(parsed) : parsed;
+      } else if (
         field === 'rainfall' ||
         field === 'temp' ||
         field === 'tonnes' ||

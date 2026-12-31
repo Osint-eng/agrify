@@ -7,7 +7,9 @@ import {
   ALL_SEASONS,
   ALL_SOILS,
   DISTRICTS,
+  acresToHa,
   formatCr,
+  yieldPerHaToAcre,
 } from '../data/portfolioData';
 import { ComputedFarmRecord, validateAndComputeFarm } from '../lib/farmValidation';
 
@@ -25,7 +27,7 @@ export const AddFarmModal: React.FC<AddFarmModalProps> = ({ open, onClose, onSub
   const [farmerType, setFarmerType] = useState('Medium');
   const [soilType, setSoilType] = useState('Loamy');
   const [farmCount, setFarmCount] = useState('1');
-  const [area, setArea] = useState('5.5');
+  const [area, setArea] = useState('13.6');
   const [rainfall, setRainfall] = useState('820');
   const [temp, setTemp] = useState('24');
   const [tonnes, setTonnes] = useState('28');
@@ -60,7 +62,7 @@ export const AddFarmModal: React.FC<AddFarmModalProps> = ({ open, onClose, onSub
           farmerType,
           soilType,
           farmCount: toNum(farmCount),
-          area: toNum(area),
+          area: Number.isFinite(toNum(area)) ? acresToHa(toNum(area)) : Number.NaN,
           rainfall: toNum(rainfall),
           temp: toNum(temp),
           tonnes: toNum(tonnes),
@@ -182,7 +184,7 @@ export const AddFarmModal: React.FC<AddFarmModalProps> = ({ open, onClose, onSub
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
             <NumberField label="Farm Count" value={farmCount} onChange={setFarmCount} min={1} step={1} />
-            <NumberField label="Area (ha)" value={area} onChange={setArea} min={0.01} step={0.1} />
+            <NumberField label="Area (acres)" value={area} onChange={setArea} min={0.03} step={0.1} />
             <NumberField label="Rainfall (mm)" value={rainfall} onChange={setRainfall} min={0} step={1} />
             <NumberField label="Temp (°C)" value={temp} onChange={setTemp} min={-20} max={65} step={0.5} />
             <NumberField label="Production (t)" value={tonnes} onChange={setTonnes} min={0} step={0.1} />
@@ -199,7 +201,7 @@ export const AddFarmModal: React.FC<AddFarmModalProps> = ({ open, onClose, onSub
 
           {/* Live Computed Preview */}
           <div className="p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <PreviewStat label="Derived Yield" value={preview.ok ? `${preview.record.yieldPerHa.toFixed(1)} t/ha` : '—'} />
+            <PreviewStat label="Derived Yield" value={preview.ok ? `${yieldPerHaToAcre(preview.record.yieldPerHa).toFixed(1)} t/ac` : '—'} />
             <PreviewStat label="Revenue" value={preview.ok ? formatCr(preview.record.revenue) : '—'} />
             <PreviewStat label="Total Cost" value={preview.ok ? formatCr(preview.record.totalCost) : '—'} />
             <PreviewStat

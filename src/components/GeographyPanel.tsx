@@ -5,6 +5,7 @@ import {
   ComputedMetrics,
   DISTRICTS,
   formatCr,
+  haToAcres,
 } from '../data/portfolioData';
 
 export const GeographyPanel: React.FC<{ metrics: ComputedMetrics }> = ({ metrics }) => {
@@ -44,7 +45,7 @@ export const GeographyPanel: React.FC<{ metrics: ComputedMetrics }> = ({ metrics
                   </span>
                 </div>
                 <span className="text-xs font-mono tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {r.farms.toLocaleString('en-IN')} farms · {Math.round(r.area).toLocaleString('en-IN')} ha
+                  {r.farms.toLocaleString('en-IN')} farms · {Math.round(haToAcres(r.area)).toLocaleString('en-IN')} ac
                 </span>
                 <div className="flex items-baseline justify-between pt-1">
                   <span className="font-headline text-xl font-bold tabular-nums text-light-primary dark:text-dark-primary">
@@ -121,7 +122,7 @@ export const GeographyPanel: React.FC<{ metrics: ComputedMetrics }> = ({ metrics
                     {formatCr(r.profit)}
                   </td>
                   <td className="py-2.5 px-3 text-sm font-mono tabular-nums text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    {r.area > 0 ? `${(r.tonnes / r.area).toFixed(1)} t/ha` : '—'}
+                    {r.area > 0 ? `${(r.tonnes / haToAcres(r.area)).toFixed(1)} t/ac` : '—'}
                   </td>
                 </tr>
               ))}

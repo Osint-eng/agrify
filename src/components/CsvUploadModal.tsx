@@ -8,9 +8,9 @@ interface CsvUploadModalProps {
   onImport: (records: ComputedFarmRecord[]) => Promise<void>;
 }
 
-const SAMPLE_TEMPLATE = `Farm ID,Crop,Season,Region,District,Farmer Type,Soil Type,Area (ha),Rainfall (mm),Temp (C),Production (t),Price (INR/t),Seed (INR),Fertilizer (INR),Pesticide (INR),Labor (INR),Irrigation (INR)
-CSV-101,Wheat,Rabi,North,Ludhiana,Large,Loamy,8.2,720,21,42.6,22500,26000,45000,19000,36000,18000
-CSV-102,Rice,Kharif,East,Bardhaman,Small,Silt,4.1,1680,29,21.5,24000,16000,28000,12000,22000,10000`;
+const SAMPLE_TEMPLATE = `Farm ID,Crop,Season,Region,District,Farmer Type,Soil Type,Area (acres),Rainfall (mm),Temp (C),Production (t),Price (INR/t),Seed (INR),Fertilizer (INR),Pesticide (INR),Labor (INR),Irrigation (INR)
+CSV-101,Wheat,Rabi,North,Ludhiana,Large,Loamy,20.3,720,21,42.6,22500,26000,45000,19000,36000,18000
+CSV-102,Rice,Kharif,East,Bardhaman,Small,Silt,10.1,1680,29,21.5,24000,16000,28000,12000,22000,10000`;
 
 export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({ open, onClose, onImport }) => {
   const [fileName, setFileName] = useState<string | null>(null);
