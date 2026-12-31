@@ -64,7 +64,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
   return (
     <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className="flex flex-col gap-6">
       {/* Quiet portfolio context line (keeps secondary scale metrics accessible without card clutter) */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant -mb-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-0.5 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant -mb-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
           <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
             {metrics.totalFarms.toLocaleString('en-IN')}
@@ -285,13 +285,13 @@ const HeroNetProfitCard: React.FC<{
       : 'bg-white/12 text-white/85';
 
   return (
-    <article className="h-full rounded-xl bg-brand-green text-white border border-brand-green card-shadow flex flex-col justify-between gap-2">
-      <div className="px-4 pt-4 flex flex-col gap-1.5 min-w-0">
-        <header className="flex items-center justify-between gap-1">
-          <span className="text-xs font-medium text-white/90">Net Profit</span>
+    <article className="sm:col-span-2 lg:col-span-1 h-full min-w-0 rounded-xl bg-brand-green text-white border border-brand-green card-shadow flex flex-col gap-3">
+      <div className="px-3 pt-3.5 flex flex-col gap-1.5 min-w-0">
+        <header className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-white/90 truncate">Net Profit</span>
           <TrendingUp className="w-[18px] h-[18px] text-white shrink-0" aria-hidden="true" />
         </header>
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-headline text-2xl font-bold tabular-nums text-white leading-tight">
             {value}
           </span>
@@ -336,15 +336,15 @@ const KpiCard: React.FC<{
       : 'bg-light-error-container/70 dark:bg-dark-error-container/50 text-light-error dark:text-dark-error';
 
   return (
-    <article className="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant card-shadow flex flex-col justify-between gap-2">
-      <div className="px-4 pt-4 flex flex-col gap-1.5 min-w-0">
-        <header className="flex items-center justify-between gap-1">
+    <article className="h-full min-w-0 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant card-shadow flex flex-col gap-3">
+      <div className="px-3 pt-3.5 flex flex-col gap-1.5 min-w-0">
+        <header className="flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
             {label}
           </span>
           <Icon className={`w-[18px] h-[18px] shrink-0 ${iconColor}`} aria-hidden="true" />
         </header>
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-headline text-2xl font-bold tabular-nums text-light-on-surface dark:text-dark-on-surface leading-tight">
             {value}
           </span>

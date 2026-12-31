@@ -150,8 +150,8 @@ export const KpiSparkline: React.FC<KpiSparklineProps> = ({
       return { coords: [] as Coord[], linePath: '', areaPath: '' };
     }
 
-    const padX = 3;
-    const padY = 4;
+    const padX = 2;
+    const padY = hero ? 4 : 3;
     const innerW = Math.max(10, width - padX * 2);
     const innerH = Math.max(8, height - padY * 2);
 
@@ -167,11 +167,11 @@ export const KpiSparkline: React.FC<KpiSparklineProps> = ({
     });
 
     const line = buildSmoothPath(mapped);
-    const bottom = height - 1;
+    const bottom = height;
     const area = `${line} L ${mapped[mapped.length - 1].x.toFixed(2)} ${bottom} L ${mapped[0].x.toFixed(2)} ${bottom} Z`;
 
     return { coords: mapped, linePath: line, areaPath: area };
-  }, [points, width, height]);
+  }, [points, width, height, hero]);
 
   // Loading skeleton shimmer
   if (loading) {
@@ -251,11 +251,11 @@ export const KpiSparkline: React.FC<KpiSparklineProps> = ({
   const dotBg = hero ? '#1B5E20' : darkMode ? '#191C1B' : '#FFFFFF';
 
   // Clamp tooltip horizontally inside the sparkline wrapper so it stays neatly on-card
-  const tooltipLeft = hovered ? Math.max(48, Math.min(Math.max(48, width - 48), hovered.x)) : width / 2;
+  const tooltipLeft = hovered ? Math.max(44, Math.min(Math.max(44, width - 44), hovered.x)) : width / 2;
 
   return (
-    <div className="w-full px-3 pb-3 select-none">
-      <div ref={innerRef} className="relative w-full">
+    <div className="w-full px-3 pb-3 mt-auto min-w-0 select-none">
+      <div ref={innerRef} className="relative w-full min-w-0">
         {hovered && (
           <div
             role="tooltip"
@@ -294,9 +294,9 @@ export const KpiSparkline: React.FC<KpiSparklineProps> = ({
           {hovered && (
             <line
               x1={hovered.x}
-              y1={2}
+              y1={1}
               x2={hovered.x}
-              y2={height - 1}
+              y2={height}
               stroke={strokeColor}
               strokeOpacity={0.3}
               strokeWidth={1}
