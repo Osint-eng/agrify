@@ -80,17 +80,37 @@ export function clearFarmsCache(): void {
   }
 }
 
+const inFlightProfiles = new Map<string, Promise<UserProfile>>();
+
 export function isUserBootstrapAdmin(user: User | null): boolean {
-  return Boolean(user && user.emailVerified && user.email === BOOTSTRAP_ADMIN_EMAIL);
+  return Boolean(
+    user &&
+      user.emailVerified &&
+      user.email?.trim().toLowerCase() === BOOTSTRAP_ADMIN_EMAIL.toLowerCase(),
+  );
 }
 
 export async function ensureUserProfile(user: User): Promise<UserProfile> {
-  const userRef = doc(db, 'users', user.uid);
-  const path = `users/${user.uid}`;
-  const bootstrapAdmin = isUserBootstrapAdmin(user);
+  const existing = inFlightProfiles.get(user.uid);
+  if (existing) {
+    return existing;
+  }
 
-  try {
-    const snap = await getDoc(userRef);
+  const task = (async (): Promise<UserProfile> => {
+    const userRef = doc(db, 'users', user.uid);
+    const path = `users/${user.uid}`;
+    const bootstrapAdmin = isUserBootstrapAdmin(user);
+
+    // Ensure the Firebase Auth ID token is ready before Firestore checks request.auth.
+    await user.getIdToken();
+
+    let snap;
+    try {
+      snap = await getDoc(userRef);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, path);
+    }
+
     if (snap.exists()) {
       const data = snap.data();
       const effectiveRole: UserRole = bootstrapAdmin
@@ -101,23 +121,37 @@ export async function ensureUserProfile(user: User): Promise<UserProfile> {
       return {
         uid: user.uid,
         email: String(data.email ?? user.email ?? ''),
-        displayName: String(data.displayName ?? user.displayName ?? user.email?.split('@')[0] ?? 'User'),
+        displayName: String(
+          data.displayName ?? user.displayName ?? user.email?.split('@')[0] ?? 'User',
+        ),
         role: effectiveRole,
       };
     }
 
-    const displayName = (user.displayName || user.email?.split('@')[0] || 'User').slice(0, 100);
-    const email = (user.email || `${user.uid}@local.invalid`).slice(0, 200);
+    const displayName = (
+      user.displayName?.trim() ||
+      user.email?.split('@')[0]?.trim() ||
+      'User'
+    ).slice(0, 100);
+    const rawEmail = (user.email?.trim().toLowerCase() || `${user.uid}@local.invalid`).slice(
+      0,
+      200,
+    );
+    const email = rawEmail.length >= 3 ? rawEmail : `${user.uid}@local.invalid`.slice(0, 200);
     const initialRole: UserRole = bootstrapAdmin ? 'editor' : 'viewer';
 
-    await setDoc(userRef, {
-      uid: user.uid,
-      email,
-      displayName,
-      role: initialRole,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
+    try {
+      await setDoc(userRef, {
+        uid: user.uid,
+        email,
+        displayName,
+        role: initialRole,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, path);
+    }
 
     return {
       uid: user.uid,
@@ -125,8 +159,13 @@ export async function ensureUserProfile(user: User): Promise<UserProfile> {
       displayName,
       role: initialRole,
     };
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, path);
+  })();
+
+  inFlightProfiles.set(user.uid, task);
+  try {
+    return await task;
+  } finally {
+    inFlightProfiles.delete(user.uid);
   }
 }
 

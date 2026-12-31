@@ -8,11 +8,11 @@ service cloud.firestore {
 
     // ---- Primitive Helpers ----
     function isValidId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
     }
 
     function isShortId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_-]+$');
     }
 
     function incoming() {
@@ -27,8 +27,12 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function tokenEmail() {
+      return request.auth.token.get('email', '');
+    }
+
     function isVerified() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn() && request.auth.token.get('email_verified', false) == true;
     }
 
     function isOwner(userId) {
@@ -36,7 +40,9 @@ service cloud.firestore {
     }
 
     function isBootstrapAdmin() {
-      return isVerified() && request.auth.token.email == 'varshith801@gmail.com';
+      return isVerified()
+        && tokenEmail() is string
+        && tokenEmail().lower() == 'varshith801@gmail.com';
     }
 
     function isEditor() {
@@ -195,7 +201,11 @@ service cloud.firestore {
         && isOwner(userId)
         && userHasExactKeys(incoming())
         && isValidUserProfile(incoming(), userId)
-        && (request.auth.token.email == null || incoming().email == request.auth.token.email)
+        && (
+          !(tokenEmail() is string)
+          || tokenEmail() == ''
+          || incoming().email.lower() == tokenEmail().lower()
+        )
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && (

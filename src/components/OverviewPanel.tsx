@@ -1,28 +1,24 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
+  Activity,
   AlertTriangle,
   Banknote,
   Gauge,
   Info,
   Lightbulb,
   Maximize2,
-  Package,
-  PieChart,
   Receipt,
-  Scale,
-  Square,
-  Tractor,
   TrendingUp,
   Trophy,
-  Activity,
 } from 'lucide-react';
+import { KpiTrendSeries, buildAllKpiTrends } from '../data/monthlyTrends';
 import {
   ALL_CROPS,
   ComputedMetrics,
   formatCr,
-  formatPct,
 } from '../data/portfolioData';
 import { TooltipHandler } from '../types';
+import { KpiSparkline, SparklinePolarity } from './KpiSparkline';
 import {
   CostBreakdownDonut,
   RevenueCostProfitChart,
@@ -35,6 +31,8 @@ export type ExpandableChartId = 'grouped' | 'donut' | 'season' | 'heatmap';
 interface OverviewPanelProps {
   baseMetrics: ComputedMetrics;
   metrics: ComputedMetrics;
+  darkMode?: boolean;
+  loadingTrends?: boolean;
   onTooltip: TooltipHandler;
   onLeave: () => void;
   onViewAllInsights: () => void;
@@ -42,8 +40,9 @@ interface OverviewPanelProps {
 }
 
 export const OverviewPanel: React.FC<OverviewPanelProps> = ({
-  baseMetrics,
   metrics,
+  darkMode = false,
+  loadingTrends = false,
   onTooltip,
   onLeave,
   onViewAllInsights,
@@ -60,102 +59,86 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
   const topCrop = sortedByRoi[0];
   const lowCrop = sortedByRoi[sortedByRoi.length - 1];
 
-  const farmsDelta = baseMetrics.totalFarms > 0 ? ((metrics.totalFarms - baseMetrics.totalFarms) / baseMetrics.totalFarms) * 100 : 0;
-  const areaDelta = baseMetrics.totalArea > 0 ? ((metrics.totalArea - baseMetrics.totalArea) / baseMetrics.totalArea) * 100 : 0;
-  const prodDelta = baseMetrics.totalTonnes > 0 ? ((metrics.totalTonnes - baseMetrics.totalTonnes) / baseMetrics.totalTonnes) * 100 : 0;
-  const yieldDelta = baseMetrics.avgYield > 0 ? ((metrics.avgYield - baseMetrics.avgYield) / baseMetrics.avgYield) * 100 : 0;
-  const costDelta = baseMetrics.totalCost > 0 ? ((metrics.totalCost - baseMetrics.totalCost) / baseMetrics.totalCost) * 100 : 0;
-  const revDelta = baseMetrics.totalRevenue > 0 ? ((metrics.totalRevenue - baseMetrics.totalRevenue) / baseMetrics.totalRevenue) * 100 : 0;
-  const profDelta = baseMetrics.totalProfit !== 0 ? ((metrics.totalProfit - baseMetrics.totalProfit) / Math.abs(baseMetrics.totalProfit)) * 100 : 0;
-  const marginDiff = metrics.marginPct - baseMetrics.marginPct;
-  const roiDiff = metrics.roiPct - baseMetrics.roiPct;
-  const cptDelta = baseMetrics.costPerTon > 0 ? ((metrics.costPerTon - baseMetrics.costPerTon) / baseMetrics.costPerTon) * 100 : 0;
+  const trends = useMemo(() => buildAllKpiTrends(metrics), [metrics]);
 
   return (
     <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className="flex flex-col gap-6">
-      {/* KPI Row: 10 cards, 5 per row on desktop */}
-      <section aria-label="Key performance indicators" className="grid grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-        <KpiCard
-          label="Total Farms"
-          value={metrics.totalFarms.toLocaleString('en-IN')}
-          delta={farmsDelta}
-          icon={Tractor}
-          iconColor="text-light-primary dark:text-dark-primary"
+      {/* Quiet portfolio context line (keeps secondary scale metrics accessible without card clutter) */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant -mb-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
+          <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
+            {metrics.totalFarms.toLocaleString('en-IN')}
+          </span>
+          <span>farms</span>
+          <span aria-hidden="true" className="opacity-40">·</span>
+          <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
+            {areaStr}
+          </span>
+          <span aria-hidden="true" className="opacity-40">·</span>
+          <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
+            {(metrics.totalTonnes / 1e5).toFixed(1)} lakh t
+          </span>
+          <span>production</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono tabular-nums text-[11px]">
+          <span>Margin {metrics.marginPct.toFixed(1)}%</span>
+          <span aria-hidden="true" className="opacity-40">·</span>
+          <span>Cost/t ₹{Math.round(metrics.costPerTon).toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+
+      {/* KPI Row: 5 core cards in one clean row on desktop */}
+      <section aria-label="Key performance indicators" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+        {/* Hero Green Net Profit Card (slightly taller 40px sparkline) */}
+        <HeroNetProfitCard
+          value={formatCr(metrics.totalProfit)}
+          trend={trends.profit}
+          darkMode={darkMode}
+          loading={loadingTrends}
         />
-        <KpiCard
-          label="Total Area"
-          value={areaStr}
-          delta={areaDelta}
-          icon={Square}
-          iconColor="text-light-primary dark:text-dark-primary"
-        />
-        <KpiCard
-          label="Total Production"
-          value={`${(metrics.totalTonnes / 1e5).toFixed(1)} lakh t`}
-          delta={prodDelta}
-          icon={Package}
-          iconColor="text-accent-lime"
-        />
-        <KpiCard
-          label="Avg Productivity"
-          value={`${metrics.avgYield.toFixed(1)} t/ha`}
-          delta={yieldDelta}
-          icon={Gauge}
-          iconColor="text-accent-lime"
-        />
-        <KpiCard
-          label="Total Cost"
-          value={formatCr(metrics.totalCost)}
-          delta={costDelta}
-          inversePositive
-          icon={Receipt}
-          iconColor="text-light-on-surface-variant dark:text-dark-on-surface-variant"
-        />
+
         <KpiCard
           label="Total Revenue"
           value={formatCr(metrics.totalRevenue)}
-          delta={revDelta}
+          trend={trends.revenue}
+          polarity="positive"
+          darkMode={darkMode}
+          loading={loadingTrends}
           icon={Banknote}
           iconColor="text-light-primary dark:text-dark-primary"
         />
 
-        {/* Hero Green Net Profit Card */}
-        <article className="h-full rounded-xl bg-brand-green text-white border border-brand-green p-4 card-shadow flex flex-col justify-between gap-2">
-          <header className="flex items-center justify-between gap-1">
-            <span className="text-xs font-medium text-white/90">Net Profit</span>
-            <TrendingUp className="w-[18px] h-[18px] text-white" aria-hidden="true" />
-          </header>
-          <span className="font-headline text-2xl font-bold tabular-nums text-white truncate">
-            {formatCr(metrics.totalProfit)}
-          </span>
-          <span className="text-xs font-medium font-mono tabular-nums text-white/90">
-            {formatPct(profDelta, true)} vs base
-          </span>
-        </article>
-
         <KpiCard
-          label="Profit Margin"
-          value={`${metrics.marginPct.toFixed(1)}%`}
-          delta={marginDiff}
-          suffix=" pts"
-          icon={PieChart}
-          iconColor="text-light-positive dark:text-dark-positive"
+          label="Total Cost"
+          value={formatCr(metrics.totalCost)}
+          trend={trends.cost}
+          polarity="negative"
+          darkMode={darkMode}
+          loading={loadingTrends}
+          icon={Receipt}
+          iconColor="text-light-on-surface-variant dark:text-dark-on-surface-variant"
         />
+
         <KpiCard
           label="ROI"
           value={`${Math.round(metrics.roiPct)}%`}
-          delta={roiDiff}
-          suffix=" pts"
+          trend={trends.roi}
+          polarity="positive"
+          darkMode={darkMode}
+          loading={loadingTrends}
           icon={Activity}
           iconColor="text-light-positive dark:text-dark-positive"
         />
+
         <KpiCard
-          label="Cost per Ton"
-          value={`₹${Math.round(metrics.costPerTon).toLocaleString('en-IN')}`}
-          delta={cptDelta}
-          inversePositive
-          icon={Scale}
-          iconColor="text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          label="Avg Productivity"
+          value={`${metrics.avgYield.toFixed(1)} t/ha`}
+          trend={trends.productivity}
+          polarity="positive"
+          darkMode={darkMode}
+          loading={loadingTrends}
+          icon={Gauge}
+          iconColor="text-accent-lime"
         />
       </section>
 
@@ -280,42 +263,107 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({
   );
 };
 
+function formatMomChip(trend: KpiTrendSeries): string {
+  const arrow = trend.direction === 'up' ? '▲' : trend.direction === 'down' ? '▼' : '–';
+  const mag = Math.abs(trend.momDelta).toFixed(1);
+  const unit = trend.deltaUnit === 'pts' ? ' pts' : '%';
+  return `${arrow} ${mag}${unit} vs last month`;
+}
+
+const HeroNetProfitCard: React.FC<{
+  value: string;
+  trend: KpiTrendSeries;
+  darkMode: boolean;
+  loading: boolean;
+}> = ({ value, trend, darkMode, loading }) => {
+  const isFavorable = trend.direction === 'up';
+  const isUnfavorable = trend.direction === 'down';
+  const chipClass = isFavorable
+    ? 'bg-white/15 text-[#D8F8D5]'
+    : isUnfavorable
+      ? 'bg-[#FF8A80]/20 text-[#FFD5D2]'
+      : 'bg-white/12 text-white/85';
+
+  return (
+    <article className="h-full rounded-xl bg-brand-green text-white border border-brand-green card-shadow flex flex-col justify-between gap-2">
+      <div className="px-4 pt-4 flex flex-col gap-1.5 min-w-0">
+        <header className="flex items-center justify-between gap-1">
+          <span className="text-xs font-medium text-white/90">Net Profit</span>
+          <TrendingUp className="w-[18px] h-[18px] text-white shrink-0" aria-hidden="true" />
+        </header>
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="font-headline text-2xl font-bold tabular-nums text-white leading-tight">
+            {value}
+          </span>
+          {!loading && trend.points.length >= 2 && (
+            <span className={`inline-flex items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-medium font-mono tabular-nums ${chipClass}`}>
+              {formatMomChip(trend)}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <KpiSparkline
+        points={trend.points}
+        polarity="positive"
+        height={40}
+        darkMode={darkMode}
+        hero
+        loading={loading}
+        ariaLabel="Net Profit 12-month trend"
+      />
+    </article>
+  );
+};
+
 const KpiCard: React.FC<{
   label: string;
   value: string;
-  delta: number;
-  inversePositive?: boolean;
-  suffix?: string;
+  trend: KpiTrendSeries;
+  polarity: SparklinePolarity;
+  darkMode: boolean;
+  loading: boolean;
   icon: React.ComponentType<{ className?: string }>;
   iconColor: string;
-}> = ({ label, value, delta, inversePositive = false, suffix = ' vs base', icon: Icon, iconColor }) => {
-  const isNeutral = Math.abs(delta) < 0.05;
-  const isGood = inversePositive ? delta <= 0 : delta >= 0;
+}> = ({ label, value, trend, polarity, darkMode, loading, icon: Icon, iconColor }) => {
+  const isNeutral = polarity === 'neutral' || trend.direction === 'flat';
+  const isGood = polarity === 'positive' ? trend.direction === 'up' : trend.direction === 'down';
 
   const deltaClass = isNeutral
-    ? 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
+    ? 'bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant'
     : isGood
-      ? 'text-light-positive dark:text-dark-positive'
-      : 'text-light-error dark:text-dark-error';
-
-  const displayDelta = suffix === ' pts'
-    ? `${delta > 0 ? '+' : ''}${delta.toFixed(1)}${suffix}`
-    : `${formatPct(delta, true)}${suffix}`;
+      ? 'bg-light-positive-container/70 dark:bg-dark-positive-container/60 text-light-positive dark:text-dark-positive'
+      : 'bg-light-error-container/70 dark:bg-dark-error-container/50 text-light-error dark:text-dark-error';
 
   return (
-    <article className="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 card-shadow flex flex-col justify-between gap-2">
-      <header className="flex items-center justify-between gap-1">
-        <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-          {label}
-        </span>
-        <Icon className={`w-[18px] h-[18px] shrink-0 ${iconColor}`} aria-hidden="true" />
-      </header>
-      <span className="font-headline text-2xl font-bold tabular-nums text-light-on-surface dark:text-dark-on-surface truncate">
-        {value}
-      </span>
-      <span className={`text-xs font-medium font-mono tabular-nums ${deltaClass}`}>
-        {displayDelta}
-      </span>
+    <article className="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant card-shadow flex flex-col justify-between gap-2">
+      <div className="px-4 pt-4 flex flex-col gap-1.5 min-w-0">
+        <header className="flex items-center justify-between gap-1">
+          <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+            {label}
+          </span>
+          <Icon className={`w-[18px] h-[18px] shrink-0 ${iconColor}`} aria-hidden="true" />
+        </header>
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="font-headline text-2xl font-bold tabular-nums text-light-on-surface dark:text-dark-on-surface leading-tight">
+            {value}
+          </span>
+          {!loading && trend.points.length >= 2 && (
+            <span className={`inline-flex items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-medium font-mono tabular-nums ${deltaClass}`}>
+              {formatMomChip(trend)}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <KpiSparkline
+        points={trend.points}
+        polarity={polarity}
+        height={30}
+        darkMode={darkMode}
+        loading={loading}
+        ariaLabel={`${label} 12-month trend`}
+      />
     </article>
   );
 };

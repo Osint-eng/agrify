@@ -707,6 +707,8 @@ export default function App() {
                 <OverviewPanel
                   baseMetrics={baseMetrics}
                   metrics={metrics}
+                  darkMode={darkMode}
+                  loadingTrends={refreshing}
                   onTooltip={handleTooltip}
                   onLeave={handleTooltipLeave}
                   onViewAllInsights={() => setActiveTab('insights')}
