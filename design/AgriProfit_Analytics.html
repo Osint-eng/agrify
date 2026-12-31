@@ -1,0 +1,2021 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrify — 10,000-Farm Portfolio Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bf26903e83263eb4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B5E20',
+        'accent-lime': '#7CB342',
+        'delta-positive': '#2E7D32',
+        'delta-negative': '#C62828',
+        'status-warning': '#F9A825',
+        'crop-wheat': '#E0A526',
+        'crop-rice': '#26A69A',
+        'crop-maize': '#FB8C00',
+        'crop-cotton': '#5C9CE6',
+        'crop-potato': '#8D6E63',
+        'crop-sugarcane': '#7E57C2',
+        'light-primary': '#1B5E20',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D6',
+        'light-on-primary-container': '#002203',
+        'light-secondary': '#3C6A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF4E4',
+        'light-on-secondary-container': '#1D3700',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000E',
+        'light-positive': '#2E7D32',
+        'light-on-positive': '#FFFFFF',
+        'light-positive-container': '#E8F5E9',
+        'light-on-positive-container': '#002204',
+        'light-warning': '#835400',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFF8E1',
+        'light-on-warning-container': '#2A1800',
+        'light-background': '#F6F8F5',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F6F8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-on-surface': '#191C1B',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#DCE5D6',
+        'dark-primary': '#91D78A',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#1B5E20',
+        'dark-on-primary-container': '#C8FFBF',
+        'dark-secondary': '#9DD761',
+        'dark-on-secondary': '#1D3700',
+        'dark-secondary-container': '#2C5000',
+        'dark-on-secondary-container': '#D1FFA0',
+        'dark-error': '#FFB4AC',
+        'dark-on-error': '#690007',
+        'dark-error-container': '#93000E',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-positive': '#88D982',
+        'dark-on-positive': '#003909',
+        'dark-positive-container': '#005312',
+        'dark-on-positive-container': '#A3F69C',
+        'dark-warning': '#FFB957',
+        'dark-on-warning': '#462B00',
+        'dark-warning-container': '#643F00',
+        'dark-on-warning-container': '#FFDDB5',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#191C1B',
+        'dark-surface-container-low': '#1D201F',
+        'dark-surface-container': '#272B29',
+        'dark-surface-container-high': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8A9386',
+        'dark-outline-variant': '#41493E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(25, 28, 27, 0.05), 0 4px 12px rgba(25, 28, 27, 0.03);
+    }
+    .dark .card-shadow {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div id="drawer-backdrop" hidden class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Sidebar (280px, drawer on mobile/tablet) -->
+    <aside id="sidebar-drawer" class="fixed inset-y-0 left-0 z-40 w-[280px] -translate-x-full lg:translate-x-0 lg:static shrink-0 min-h-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg transition-transform duration-200 overflow-y-auto lg:overflow-visible">
+      <!-- Brand Logo -->
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-brand-green flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Agrify</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10,000 Farms</span>
+          </div>
+        </div>
+        <button id="btn-close-drawer" type="button" aria-label="Close filters drawer" class="lg:hidden p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Dashboard sections">
+        <div data-component-id="tabs-vertical" data-component-type="tabs" data-component-variant="vertical" class="w-full">
+          <div role="tablist" aria-orientation="vertical" aria-label="Dashboard sections" class="flex flex-col gap-gutter-xs">
+            <button role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+            </button>
+            <button role="tab" id="tab-costs" data-tab="costs" aria-selected="false" aria-controls="panel-costs" tabindex="-1" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Costs</span>
+            </button>
+            <button role="tab" id="tab-geography" data-tab="geography" aria-selected="false" aria-controls="panel-geography" tabindex="-1" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Geography &amp; Season</span>
+            </button>
+            <button role="tab" id="tab-scenarios" data-tab="scenarios" aria-selected="false" aria-controls="panel-scenarios" tabindex="-1" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Scenarios</span>
+            </button>
+            <button role="tab" id="tab-insights" data-tab="insights" aria-selected="false" aria-controls="panel-insights" tabindex="-1" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Insights</span>
+            </button>
+            <button role="tab" id="tab-data" data-tab="data" aria-selected="false" aria-controls="panel-data" tabindex="-1" class="nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Data</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Portfolio Filters -->
+      <section class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md" aria-label="Portfolio filters">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Filters</span>
+          <span id="filter-farm-badge" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary dark:text-dark-primary">10,000 farms</span>
+        </div>
+
+        <!-- Crop Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Crop</span>
+          <div id="chips-crop" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by crop">
+            <button type="button" data-filter-group="crop" data-value="Wheat" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Wheat</button>
+            <button type="button" data-filter-group="crop" data-value="Rice" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Rice</button>
+            <button type="button" data-filter-group="crop" data-value="Maize" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Maize</button>
+            <button type="button" data-filter-group="crop" data-value="Cotton" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Cotton</button>
+            <button type="button" data-filter-group="crop" data-value="Potato" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Potato</button>
+            <button type="button" data-filter-group="crop" data-value="Sugarcane" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Sugarcane</button>
+          </div>
+        </div>
+
+        <!-- Season Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Season</span>
+          <div id="chips-season" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by season">
+            <button type="button" data-filter-group="season" data-value="Kharif" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Kharif</button>
+            <button type="button" data-filter-group="season" data-value="Rabi" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Rabi</button>
+            <button type="button" data-filter-group="season" data-value="Zaid" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Zaid</button>
+          </div>
+        </div>
+
+        <!-- Region Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Region</span>
+          <div id="chips-region" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
+            <button type="button" data-filter-group="region" data-value="North" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">North</button>
+            <button type="button" data-filter-group="region" data-value="South" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">South</button>
+            <button type="button" data-filter-group="region" data-value="East" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">East</button>
+            <button type="button" data-filter-group="region" data-value="West" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">West</button>
+            <button type="button" data-filter-group="region" data-value="Central" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Central</button>
+          </div>
+        </div>
+
+        <!-- Farmer Type Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Farmer Type</span>
+          <div id="chips-farmer" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by farmer type">
+            <button type="button" data-filter-group="farmer" data-value="Small" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Small</button>
+            <button type="button" data-filter-group="farmer" data-value="Medium" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Medium</button>
+            <button type="button" data-filter-group="farmer" data-value="Large" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Large</button>
+          </div>
+        </div>
+
+        <!-- Soil Type Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Soil Type</span>
+          <div id="chips-soil" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by soil type">
+            <button type="button" data-filter-group="soil" data-value="Clay" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Clay</button>
+            <button type="button" data-filter-group="soil" data-value="Loamy" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Loamy</button>
+            <button type="button" data-filter-group="soil" data-value="Sandy" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Sandy</button>
+            <button type="button" data-filter-group="soil" data-value="Silt" aria-pressed="true" class="filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">Silt</button>
+          </div>
+        </div>
+
+        <!-- Climate Range Sliders -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rainfall (mm)</span>
+            <span id="val-rainfall" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary dark:text-dark-primary">300–2,500 mm</span>
+          </div>
+          <input id="slider-rainfall" type="range" min="300" max="2500" value="2500" step="50" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">300</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2,500</span>
+          </div>
+        </label>
+
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Temperature (°C)</span>
+            <span id="val-temp" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-light-primary dark:text-dark-primary">12–40 °C</span>
+          </div>
+          <input id="slider-temp" type="range" min="12" max="40" value="40" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12 °C</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">40 °C</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- What-if Adjustments -->
+      <section class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md" aria-label="What-if Adjustments">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">What-if Adjustments</span>
+
+        <!-- Market Price Change -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Market Price Change</span>
+            <span id="val-price" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">0%</span>
+          </div>
+          <input id="slider-price" type="range" min="-30" max="30" value="0" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">-30%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+30%</span>
+          </div>
+        </label>
+
+        <!-- Yield Change -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Yield Change</span>
+            <span id="val-yield" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">0%</span>
+          </div>
+          <input id="slider-yield" type="range" min="-30" max="30" value="0" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">-30%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+30%</span>
+          </div>
+        </label>
+
+        <!-- Input Cost Change -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Input Cost Change</span>
+            <span id="val-cost" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">0%</span>
+          </div>
+          <input id="slider-cost" type="range" min="-30" max="30" value="0" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">-30%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+30%</span>
+          </div>
+        </label>
+
+        <!-- Area Change -->
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Area Change</span>
+            <span id="val-area" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">0%</span>
+          </div>
+          <input id="slider-area" type="range" min="-30" max="30" value="0" step="1" class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-brand-green cursor-pointer">
+          <div class="flex justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">-30%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+30%</span>
+          </div>
+        </label>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="btn-reset-all" type="button" class="text-left font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Reset all</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-open-drawer" type="button" aria-label="Open filters and navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Agrify</h1>
+          <span id="portfolio-summary-pill" data-design-text-token="label-sm" class="hidden sm:inline-flex font-label text-label-sm px-gutter-md py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">10,000 farms · 63,055 ha</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Scenario Dropdown -->
+          <select id="scenario-select" aria-label="Scenario preset" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <option value="baseline">Scenario: Baseline (FY 25-26)</option>
+            <option value="monsoon">Scenario: Strong Monsoon (+12% Yield)</option>
+            <option value="fertilizer">Scenario: Input Cost Surge (+15% Cost)</option>
+            <option value="msp">Scenario: MSP Price Boost (+10% Price)</option>
+            <option value="drought">Scenario: Drought Stress (-18% Yield)</option>
+          </select>
+
+          <!-- Reset Button -->
+          <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset</span>
+          </button>
+
+          <!-- Download CSV Button -->
+          <button id="btn-download-csv" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download CSV</span>
+          </button>
+
+          <!-- Loading Skeleton Preview Toggle -->
+          <button id="btn-preview-loading" type="button" aria-pressed="false" title="Preview loading skeletons" aria-label="Preview loading skeletons" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hourglass_empty</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button id="btn-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live CSV Preview Toast (hidden by default) -->
+      <div id="csv-toast" role="status" hidden class="mx-gutter-lg mt-gutter-md p-gutter-md rounded-md bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="csv-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm">Prepared CSV snapshot for 10,000 farms. Use the canvas Export toolbar to save project files.</span>
+        </div>
+        <button id="csv-toast-close" type="button" aria-label="Dismiss notification" class="text-light-on-positive-container dark:text-dark-on-positive-container hover:opacity-80">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Main Dashboard Area -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Loading Skeleton State (hidden by default) -->
+        <section id="loading-skeleton-view" hidden aria-label="Loading dashboard data" class="flex flex-col gap-gutter-lg animate-pulse">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="h-28 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="h-3 w-20 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-6 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-4 w-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+            <div class="h-28 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="h-3 w-20 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-6 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-4 w-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+            <div class="h-28 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="h-3 w-20 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-6 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-4 w-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+            <div class="h-28 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="h-3 w-20 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-6 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-4 w-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+            <div class="h-28 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="h-3 w-20 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-6 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-4 w-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <div class="h-72 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between">
+              <div class="h-5 w-48 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-44 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+            <div class="h-72 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between">
+              <div class="h-5 w-40 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <div class="h-44 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empty State (shown automatically when filters return 0 rows) -->
+        <section id="empty-filter-state" hidden aria-label="No matching farms" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl card-shadow flex flex-col items-center justify-center text-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">filter_alt_off</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">No farms match the active filters</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Try re-enabling a crop, region, season, or widening the rainfall and temperature thresholds.</p>
+          </div>
+          <button id="btn-empty-reset" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            Reset all filters
+          </button>
+        </section>
+
+        <!-- TAB PANEL: OVERVIEW -->
+        <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" class="tab-panel flex flex-col gap-gutter-lg">
+          <!-- KPI Row: 10 cards, 5 per row on desktop, 2 per row on tablet/mobile -->
+          <section aria-label="Key performance indicators" class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- 1. Total Farms -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Farms</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">agriculture</span>
+              </header>
+              <span id="kpi-farms" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">10,000</span>
+              <div class="flex items-center">
+                <span id="kpi-farms-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 2. Total Area -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Area</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">crop_square</span>
+              </header>
+              <span id="kpi-area" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">63,055 ha</span>
+              <div class="flex items-center">
+                <span id="kpi-area-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 3. Total Production -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Production</span>
+                <span class="material-symbols-outlined text-[18px] text-accent-lime" aria-hidden="true">inventory_2</span>
+              </header>
+              <span id="kpi-production" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums truncate text-light-on-surface dark:text-dark-on-surface">11.2 lakh t</span>
+              <div class="flex items-center">
+                <span id="kpi-production-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 4. Avg Productivity -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Avg Productivity</span>
+                <span class="material-symbols-outlined text-[18px] text-accent-lime" aria-hidden="true">speed</span>
+              </header>
+              <span id="kpi-yield" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">17.8 t/ha</span>
+              <div class="flex items-center">
+                <span id="kpi-yield-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 5. Total Cost -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Cost</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">receipt_long</span>
+              </header>
+              <span id="kpi-cost" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">₹173.2 Cr</span>
+              <div class="flex items-center">
+                <span id="kpi-cost-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 6. Total Revenue -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Revenue</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">payments</span>
+              </header>
+              <span id="kpi-revenue" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">₹942.8 Cr</span>
+              <div class="flex items-center">
+                <span id="kpi-revenue-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 7. Net Profit (Hero Card in Green) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-brand-green text-light-on-primary border border-brand-green p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Net Profit</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-primary" aria-hidden="true">trending_up</span>
+              </header>
+              <span id="kpi-profit" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-primary">₹769.6 Cr</span>
+              <div class="flex items-center">
+                <span id="kpi-profit-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-on-primary text-brand-green tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+
+            <!-- 8. Profit Margin -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Profit Margin</span>
+                <span class="material-symbols-outlined text-[18px] text-light-positive dark:text-dark-positive" aria-hidden="true">pie_chart</span>
+              </header>
+              <span id="kpi-margin" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">81.6%</span>
+              <div class="flex items-center">
+                <span id="kpi-margin-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0 pts</span>
+              </div>
+            </article>
+
+            <!-- 9. ROI -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ROI</span>
+                <span class="material-symbols-outlined text-[18px] text-light-positive dark:text-dark-positive" aria-hidden="true">show_chart</span>
+              </header>
+              <span id="kpi-roi" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">444%</span>
+              <div class="flex items-center">
+                <span id="kpi-roi-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0 pts</span>
+              </div>
+            </article>
+
+            <!-- 10. Cost per Ton -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md card-shadow flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cost per Ton</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">scale</span>
+              </header>
+              <span id="kpi-cost-ton" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">₹1,543</span>
+              <div class="flex items-center">
+                <span id="kpi-cost-ton-delta" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0.0% vs base</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Chart Grid (2 columns, 4 charts) -->
+          <section aria-label="Analytical charts" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Chart 1: Grouped bar chart (Revenue vs Cost vs Profit by crop) -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Revenue vs Cost vs Profit by Crop</h2>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-help" title="Grouped comparison of gross revenue, production cost, and net profit in ₹ Cr" aria-label="Chart info">info</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Financial performance across active crops (₹ Cr)</p>
+                </div>
+                <button type="button" aria-label="Expand Revenue vs Cost vs Profit chart" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+                </button>
+              </header>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-brand-green"></span>Revenue</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-delta-negative"></span>Cost</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-accent-lime"></span>Profit</span>
+              </div>
+              <div id="chart-grouped-bars" class="flex-1 flex flex-col justify-end"></div>
+            </article>
+
+            <!-- Chart 2: Donut chart (Cost breakdown) -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Cost Breakdown</h2>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-help" title="Share of total production expenditure across five input categories" aria-label="Chart info">info</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Seed, Fertilizer, Pesticide, Labor &amp; Irrigation share</p>
+                </div>
+                <button type="button" aria-label="Expand Cost Breakdown chart" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+                </button>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center flex-1">
+                <div class="flex items-center justify-center">
+                  <svg id="chart-donut-svg" viewBox="0 0 200 200" class="w-44 h-44" role="img" aria-label="Cost breakdown donut chart">
+                    <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="24" class="text-light-surface-container dark:text-dark-surface-container"></circle>
+                    <g id="donut-segments"></g>
+                    <text x="100" y="95" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-headline text-headline-md font-bold tabular-nums" id="donut-center-val">100%</text>
+                    <text x="100" y="114" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-label-sm" id="donut-center-sub">₹173.2 Cr</text>
+                  </svg>
+                </div>
+                <div id="donut-legend" class="flex flex-col gap-gutter-sm"></div>
+              </div>
+            </article>
+
+            <!-- Chart 3: Dual-axis Line chart (Profit & Productivity by Season) -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Profit &amp; Productivity by Season</h2>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-help" title="Dual-axis comparison of net profit (₹ Cr) and average yield (t/ha) across Kharif, Rabi, and Zaid" aria-label="Chart info">info</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dual axis: Net Profit (₹ Cr) vs Avg Productivity (t/ha)</p>
+                </div>
+                <button type="button" aria-label="Expand Profit and Productivity chart" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+                </button>
+              </header>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-3 h-0.5 bg-brand-green inline-block"></span>Net Profit (₹ Cr, left)</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-3 h-0.5 bg-crop-wheat inline-block"></span>Productivity (t/ha, right)</span>
+              </div>
+              <div id="chart-season-line" class="flex-1 flex items-center"></div>
+            </article>
+
+            <!-- Chart 4: Heatmap (ROI by crop x region) -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">ROI Heatmap by Crop &amp; Region</h2>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-help" title="Return on investment (%) across 6 crops and 5 agro-climatic regions" aria-label="Chart info">info</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Return on investment (%) · Green (high) to Yellow (moderate)</p>
+                </div>
+                <button type="button" aria-label="Expand ROI Heatmap" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+                </button>
+              </header>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-light-positive-container dark:bg-dark-positive-container border border-light-outline-variant"></span>High ROI (&gt;450%)</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container border border-light-outline-variant"></span>Mid ROI (350–450%)</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container border border-light-outline-variant"></span>Lower ROI (&lt;350%)</span>
+              </div>
+              <div id="chart-roi-heatmap" class="overflow-x-auto flex-1"></div>
+            </article>
+          </section>
+
+          <!-- Bottom Strip: Key Insights Card -->
+          <section aria-label="Key Insights" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Key Insights</h2>
+              <button id="btn-view-all-insights" type="button" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">View all</button>
+            </header>
+            <ul id="insights-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></ul>
+          </section>
+        </div>
+
+        <!-- TAB PANEL: COSTS -->
+        <div role="tabpanel" id="panel-costs" aria-labelledby="tab-costs" hidden class="tab-panel flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Production Expense Breakdown</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live input cost distribution across Fertilizer, Labor, Seed, Pesticide, and Irrigation</p>
+            </header>
+            <div id="costs-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md"></div>
+          </article>
+
+          <!-- Waterfall Chart: Revenue -> Cost Heads -> Profit -->
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Revenue to Net Profit Waterfall</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bridge from gross revenue through each input cost head to net profit (₹ Cr)</p>
+              </div>
+            </header>
+            <div id="chart-costs-waterfall" class="overflow-x-auto"></div>
+          </article>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Stacked Bar: Cost per Hectare by Crop -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Cost per Hectare by Crop</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stacked input expense per hectare (₹/ha) across all 5 cost heads</p>
+              </header>
+              <div id="chart-costs-stacked" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+
+            <!-- Box Plot: Profit by Farmer Type -->
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Profit Distribution by Farmer Type</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Min, Q1, Median, Q3, and Max net profit per farm (₹ Lakhs)</p>
+              </header>
+              <div id="chart-costs-boxplot" class="flex-1 flex flex-col justify-center"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB PANEL: GEOGRAPHY & SEASON -->
+        <div role="tabpanel" id="panel-geography" aria-labelledby="tab-geography" hidden class="tab-panel flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Regional &amp; Seasonal Performance</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Farm count, cultivated area, and net profit across India&#39;s 5 major agro-climatic zones</p>
+            </header>
+            <div id="geo-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+          </article>
+        </div>
+
+        <!-- TAB PANEL: SCENARIOS -->
+        <div role="tabpanel" id="panel-scenarios" aria-labelledby="tab-scenarios" hidden class="tab-panel flex flex-col gap-gutter-lg">
+          <!-- Scenarios Header & Presets -->
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">Base (Gray)</span>
+                <span class="font-label text-label-sm px-3 py-1 rounded-full bg-crop-cotton/20 text-crop-cotton border border-crop-cotton/40">Scenario A (Blue)</span>
+                <span class="font-label text-label-sm px-3 py-1 rounded-full bg-crop-maize/20 text-crop-maize border border-crop-maize/40">Scenario B (Orange)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <select id="save-target-select" aria-label="Target scenario slot" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs">
+                  <option value="A">Target: Scenario A</option>
+                  <option value="B">Target: Scenario B</option>
+                </select>
+                <button id="btn-save-scenario" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  Save current settings as…
+                </button>
+              </div>
+            </header>
+
+            <!-- Preset Chip Row -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Apply preset to target:</span>
+              <button type="button" data-preset-slot="drought" class="scenario-preset-chip px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary-container dark:hover:bg-dark-primary-container">Drought (yield −20%)</button>
+              <button type="button" data-preset-slot="crash" class="scenario-preset-chip px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary-container dark:hover:bg-dark-primary-container">Price Crash (price −15%)</button>
+              <button type="button" data-preset-slot="inflation" class="scenario-preset-chip px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary-container dark:hover:bg-dark-primary-container">Input Inflation (cost +20%)</button>
+              <button type="button" data-preset-slot="best" class="scenario-preset-chip px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary-container dark:hover:bg-dark-primary-container">Best Case</button>
+            </div>
+          </article>
+
+          <!-- Side-by-Side Comparison Table -->
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Scenario Comparison Matrix</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Side-by-side financial impact across Base, Scenario A, and Scenario B</p>
+            </header>
+            <div id="scenarios-comparison-table" class="overflow-x-auto"></div>
+          </article>
+
+          <!-- Scenarios Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Base vs Scenario A vs Scenario B</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Grouped comparison of Revenue, Cost, and Net Profit (₹ Cr)</p>
+              </header>
+              <div id="chart-scenarios-grouped" class="flex-1 flex flex-col justify-end"></div>
+            </article>
+
+            <article class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Profit Sensitivity (±10%)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tornado impact on Net Profit when shifting Price, Yield, Cost, or Area by ±10%</p>
+              </header>
+              <div id="chart-scenarios-tornado" class="flex flex-col gap-gutter-md"></div>
+            </article>
+          </div>
+          <div id="scenarios-cards-grid" hidden></div>
+        </div>
+
+        <!-- TAB PANEL: INSIGHTS -->
+        <div role="tabpanel" id="panel-insights" aria-labelledby="tab-insights" hidden class="tab-panel flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Analyst Insights &amp; Recommendations</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prioritized profit, cost, risk, and crop-shift opportunities across active farms</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter insight type">
+                <button type="button" data-insight-filter="All" aria-pressed="true" class="insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">All</button>
+                <button type="button" data-insight-filter="Profit" aria-pressed="false" class="insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Profit</button>
+                <button type="button" data-insight-filter="Cost" aria-pressed="false" class="insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Cost</button>
+                <button type="button" data-insight-filter="Risk" aria-pressed="false" class="insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk</button>
+                <button type="button" data-insight-filter="Opportunity" aria-pressed="false" class="insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">Opportunity</button>
+              </div>
+            </header>
+            <div id="insights-full-list" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md"></div>
+          </article>
+        </div>
+
+        <!-- TAB PANEL: DATA -->
+        <div role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden class="tab-panel flex flex-col gap-gutter-lg">
+          <!-- Data-Quality Banner -->
+          <div class="rounded-md bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+              <span class="font-label text-label-lg tabular-nums">10,000 rows · 0 missing · reconciliation passed</span>
+            </div>
+            <span id="data-active-count" class="font-label text-label-sm tabular-nums">Showing 10,000 active farm records</span>
+          </div>
+
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Farm-Level Analytics Table (20 Columns)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Searchable, sortable 20-column dataset recalculated live with sliders</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="relative">
+                  <span class="material-symbols-outlined text-[18px] absolute left-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+                  <input id="data-search" type="search" placeholder="Search farm, crop, district…" class="pl-8 pr-3 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+                </div>
+                <div class="flex items-center gap-1">
+                  <button id="data-prev-page" type="button" aria-label="Previous page" class="px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm">Prev</button>
+                  <span id="data-page-info" class="font-label text-label-sm tabular-nums px-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">Page 1 / 10</span>
+                  <button id="data-next-page" type="button" aria-label="Next page" class="px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm">Next</button>
+                </div>
+              </div>
+            </header>
+            <div class="overflow-x-auto max-h-[520px] overflow-y-auto border border-light-outline-variant dark:border-dark-outline-variant rounded">
+              <table class="w-full text-left border-collapse whitespace-nowrap">
+                <thead id="data-table-head" class="sticky top-0 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant"></thead>
+                <tbody id="data-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Chart Hover Tooltip -->
+  <div id="chart-tooltip" hidden class="fixed z-50 pointer-events-none rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 card-shadow flex items-center gap-2">
+    <span id="tooltip-dot" class="w-2.5 h-2.5 rounded-full shrink-0 bg-brand-green"></span>
+    <div class="flex flex-col">
+      <span id="tooltip-label" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"></span>
+      <span id="tooltip-value" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CROPS = {
+        Wheat: { color: '#E0A526', bgClass: 'bg-crop-wheat' },
+        Rice: { color: '#26A69A', bgClass: 'bg-crop-rice' },
+        Maize: { color: '#FB8C00', bgClass: 'bg-crop-maize' },
+        Cotton: { color: '#5C9CE6', bgClass: 'bg-crop-cotton' },
+        Potato: { color: '#8D6E63', bgClass: 'bg-crop-potato' },
+        Sugarcane: { color: '#7E57C2', bgClass: 'bg-crop-sugarcane' }
+      };
+
+      var REGIONS = ['North', 'South', 'East', 'West', 'Central'];
+      var SEASONS = ['Kharif', 'Rabi', 'Zaid'];
+
+      // 18 cohorts summing to 10,000 farms, 63,055 ha, 11.2 lakh t (17.8 t/ha),
+      // ₹173.2 Cr cost, ₹942.8 Cr revenue, ₹769.6 Cr profit (81.6% margin, 444% ROI, ₹1,543/t)
+      var COHORTS = [
+        { crop: 'Wheat', region: 'North', season: 'Rabi', farmer: 'Large', soil: 'Loamy', rainfall: 720, temp: 21, farms: 950, area: 6850, tonnes: 35620, cost: 130150000, revenue: 801450000 },
+        { crop: 'Wheat', region: 'Central', season: 'Rabi', farmer: 'Medium', soil: 'Clay', rainfall: 880, temp: 24, farms: 720, area: 4520, tonnes: 21244, cost: 81360000, revenue: 467368000 },
+        { crop: 'Wheat', region: 'East', season: 'Rabi', farmer: 'Small', soil: 'Silt', rainfall: 1120, temp: 23, farms: 480, area: 2410, tonnes: 10845, cost: 43380000, revenue: 238590000 },
+        { crop: 'Rice', region: 'East', season: 'Kharif', farmer: 'Small', soil: 'Silt', rainfall: 1680, temp: 29, farms: 920, area: 4820, tonnes: 25064, cost: 96400000, revenue: 601536000 },
+        { crop: 'Rice', region: 'South', season: 'Kharif', farmer: 'Medium', soil: 'Clay', rainfall: 1540, temp: 30, farms: 760, area: 4350, tonnes: 23490, cost: 91350000, revenue: 575505000 },
+        { crop: 'Rice', region: 'North', season: 'Kharif', farmer: 'Large', soil: 'Loamy', rainfall: 960, temp: 28, farms: 580, area: 4120, tonnes: 23072, cost: 90640000, revenue: 576800000 },
+        { crop: 'Maize', region: 'Central', season: 'Kharif', farmer: 'Medium', soil: 'Loamy', rainfall: 940, temp: 27, farms: 640, area: 3780, tonnes: 17388, cost: 60480000, revenue: 365148000 },
+        { crop: 'Maize', region: 'South', season: 'Zaid', farmer: 'Small', soil: 'Sandy', rainfall: 620, temp: 32, farms: 490, area: 2650, tonnes: 11660, cost: 42400000, revenue: 244860000 },
+        { crop: 'Maize', region: 'West', season: 'Kharif', farmer: 'Medium', soil: 'Sandy', rainfall: 680, temp: 31, farms: 360, area: 2140, tonnes: 9202, cost: 34240000, revenue: 193242000 },
+        { crop: 'Cotton', region: 'West', season: 'Kharif', farmer: 'Large', soil: 'Clay', rainfall: 760, temp: 33, farms: 740, area: 5480, tonnes: 15892, cost: 164400000, revenue: 1080656000 },
+        { crop: 'Cotton', region: 'Central', season: 'Kharif', farmer: 'Medium', soil: 'Clay', rainfall: 890, temp: 31, farms: 520, area: 3610, tonnes: 9747, cost: 104690000, revenue: 653049000 },
+        { crop: 'Cotton', region: 'South', season: 'Kharif', farmer: 'Medium', soil: 'Loamy', rainfall: 1040, temp: 30, farms: 340, area: 2290, tonnes: 6412, cost: 66410000, revenue: 436016000 },
+        { crop: 'Potato', region: 'North', season: 'Rabi', farmer: 'Medium', soil: 'Loamy', rainfall: 640, temp: 18, farms: 510, area: 2640, tonnes: 68640, cost: 145200000, revenue: 823680000 },
+        { crop: 'Potato', region: 'East', season: 'Rabi', farmer: 'Small', soil: 'Silt', rainfall: 1180, temp: 20, farms: 420, area: 1980, tonnes: 47520, cost: 104940000, revenue: 560736000 },
+        { crop: 'Potato', region: 'West', season: 'Rabi', farmer: 'Small', soil: 'Sandy', rainfall: 510, temp: 22, farms: 220, area: 1120, tonnes: 25760, cost: 58240000, revenue: 303968000 },
+        { crop: 'Sugarcane', region: 'South', season: 'Zaid', farmer: 'Large', soil: 'Loamy', rainfall: 1380, temp: 29, farms: 560, area: 4480, tonnes: 362880, cost: 201600000, revenue: 653184000 },
+        { crop: 'Sugarcane', region: 'North', season: 'Kharif', farmer: 'Large', soil: 'Loamy', rainfall: 920, temp: 26, farms: 480, area: 3740, tonnes: 291720, cost: 164560000, revenue: 510510000 },
+        { crop: 'Sugarcane', region: 'West', season: 'Zaid', farmer: 'Medium', soil: 'Clay', rainfall: 810, temp: 30, farms: 310, area: 2075, tonnes: 116142, cost: 51560000, revenue: 341702000 }
+      ];
+
+      var SCENARIOS = {
+        baseline: { label: 'Baseline (FY 25-26)', pricePct: 0, yieldPct: 0, costPct: 0, areaPct: 0 },
+        monsoon: { label: 'Strong Monsoon', pricePct: -4, yieldPct: 12, costPct: 3, areaPct: 2 },
+        fertilizer: { label: 'Input Cost Surge', pricePct: 2, yieldPct: 0, costPct: 15, areaPct: 0 },
+        msp: { label: 'MSP Price Boost', pricePct: 10, yieldPct: 2, costPct: 0, areaPct: 4 },
+        drought: { label: 'Drought Stress', pricePct: 12, yieldPct: -18, costPct: 6, areaPct: -5 }
+      };
+
+      var COST_CATEGORIES = [
+        { name: 'Fertilizer', share: 0.31, color: '#1B5E20', icon: 'science' },
+        { name: 'Labor', share: 0.25, color: '#7CB342', icon: 'groups' },
+        { name: 'Seed', share: 0.18, color: '#E0A526', icon: 'grass' },
+        { name: 'Pesticide', share: 0.14, color: '#26A69A', icon: 'pest_control' },
+        { name: 'Irrigation', share: 0.12, color: '#5C9CE6', icon: 'water_drop' }
+      ];
+
+      var ALL_CROPS = Object.keys(CROPS);
+      var ALL_SEASONS = ['Kharif', 'Rabi', 'Zaid'];
+      var ALL_REGIONS = ['North', 'South', 'East', 'West', 'Central'];
+      var ALL_FARMERS = ['Small', 'Medium', 'Large'];
+      var ALL_SOILS = ['Clay', 'Loamy', 'Sandy', 'Silt'];
+
+      var state = {
+        tab: 'overview',
+        filters: {
+          crop: new Set(ALL_CROPS),
+          season: new Set(ALL_SEASONS),
+          region: new Set(ALL_REGIONS),
+          farmer: new Set(ALL_FARMERS),
+          soil: new Set(ALL_SOILS)
+        },
+        maxRainfall: 2500,
+        maxTemp: 40,
+        pricePct: 0,
+        yieldPct: 0,
+        costPct: 0,
+        areaPct: 0,
+        scenario: 'baseline'
+      };
+
+      function formatCr(rupees) {
+        var cr = rupees / 1e7;
+        if (Math.abs(cr) >= 1 || cr === 0) {
+          return '₹' + cr.toFixed(1) + ' Cr';
+        }
+        var lakh = rupees / 1e5;
+        return '₹' + lakh.toFixed(1) + ' L';
+      }
+
+      function formatPct(val, showPlus) {
+        var sign = showPlus && val > 0 ? '+' : '';
+        return sign + val.toFixed(1) + '%';
+      }
+
+      function computeMetrics(pricePct, yieldPct, costPct, areaPct, ignoreFilters) {
+        var pMult = 1 + pricePct / 100;
+        var yMult = 1 + yieldPct / 100;
+        var cMult = 1 + costPct / 100;
+        var aMult = 1 + areaPct / 100;
+
+        var filtered = ignoreFilters ? COHORTS : COHORTS.filter(function (c) {
+          if (!state.filters.crop.has(c.crop)) return false;
+          if (!state.filters.season.has(c.season)) return false;
+          if (!state.filters.region.has(c.region)) return false;
+          if (!state.filters.farmer.has(c.farmer)) return false;
+          if (!state.filters.soil.has(c.soil)) return false;
+          if (c.rainfall > state.maxRainfall) return false;
+          if (c.temp > state.maxTemp) return false;
+          return true;
+        });
+
+        var totalFarms = 0;
+        var totalArea = 0;
+        var totalTonnes = 0;
+        var totalRevenue = 0;
+        var totalCost = 0;
+        var byCrop = {};
+        var byRegion = {};
+        var bySeason = {};
+        var byCropRegion = {};
+
+        ALL_CROPS.forEach(function (k) {
+          byCrop[k] = { crop: k, farms: 0, area: 0, tonnes: 0, revenue: 0, cost: 0, profit: 0 };
+          byCropRegion[k] = {};
+          REGIONS.forEach(function (r) {
+            byCropRegion[k][r] = { revenue: 0, cost: 0, profit: 0, farms: 0 };
+          });
+        });
+
+        SEASONS.forEach(function (s) {
+          bySeason[s] = { season: s, area: 0, tonnes: 0, revenue: 0, cost: 0, profit: 0 };
+        });
+
+        filtered.forEach(function (c) {
+          var area = c.area * aMult;
+          var tonnes = c.tonnes * aMult * yMult;
+          var rev = c.revenue * aMult * yMult * pMult;
+          var cost = c.cost * aMult * cMult;
+          var prof = rev - cost;
+
+          totalFarms += c.farms;
+          totalArea += area;
+          totalTonnes += tonnes;
+          totalRevenue += rev;
+          totalCost += cost;
+
+          byCrop[c.crop].farms += c.farms;
+          byCrop[c.crop].area += area;
+          byCrop[c.crop].tonnes += tonnes;
+          byCrop[c.crop].revenue += rev;
+          byCrop[c.crop].cost += cost;
+          byCrop[c.crop].profit += prof;
+
+          byCropRegion[c.crop][c.region].farms += c.farms;
+          byCropRegion[c.crop][c.region].revenue += rev;
+          byCropRegion[c.crop][c.region].cost += cost;
+          byCropRegion[c.crop][c.region].profit += prof;
+
+          bySeason[c.season].area += area;
+          bySeason[c.season].tonnes += tonnes;
+          bySeason[c.season].revenue += rev;
+          bySeason[c.season].cost += cost;
+          bySeason[c.season].profit += prof;
+
+          if (!byRegion[c.region]) {
+            byRegion[c.region] = { region: c.region, farms: 0, area: 0, revenue: 0, cost: 0, profit: 0 };
+          }
+          byRegion[c.region].farms += c.farms;
+          byRegion[c.region].area += area;
+          byRegion[c.region].revenue += rev;
+          byRegion[c.region].cost += cost;
+          byRegion[c.region].profit += prof;
+        });
+
+        var avgYield = totalArea > 0 ? totalTonnes / totalArea : 0;
+        var totalProfit = totalRevenue - totalCost;
+        var marginPct = totalRevenue > 0 ? (totalProfit / totalRevenue) * 100 : 0;
+        var roiPct = totalCost > 0 ? (totalProfit / totalCost) * 100 : 0;
+        var costPerTon = totalTonnes > 0 ? totalCost / totalTonnes : 0;
+
+        return {
+          filtered: filtered,
+          totalFarms: totalFarms,
+          totalArea: totalArea,
+          totalTonnes: totalTonnes,
+          avgYield: avgYield,
+          totalRevenue: totalRevenue,
+          totalCost: totalCost,
+          totalProfit: totalProfit,
+          marginPct: marginPct,
+          roiPct: roiPct,
+          costPerTon: costPerTon,
+          byCrop: byCrop,
+          byRegion: byRegion,
+          bySeason: bySeason,
+          byCropRegion: byCropRegion
+        };
+      }
+
+      function setDeltaPill(el, pct, inversePositive, suffix) {
+        var label = suffix || ' vs base';
+        var isGood = inversePositive ? pct <= 0 : pct >= 0;
+        el.textContent = formatPct(pct, true) + label;
+        if (Math.abs(pct) < 0.05) {
+          el.className = 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums';
+        } else if (isGood) {
+          el.className = 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container tabular-nums';
+        } else {
+          el.className = 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container tabular-nums';
+        }
+      }
+
+      function renderChipStyles() {
+        document.querySelectorAll('.filter-chip').forEach(function (btn) {
+          var grp = btn.getAttribute('data-filter-group');
+          var val = btn.getAttribute('data-value');
+          var active = state.filters[grp] && state.filters[grp].has(val);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change'
+            : 'filter-chip px-2 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change';
+        });
+      }
+
+      function render() {
+        var base = computeMetrics(0, 0, 0, 0, true);
+        var sim = computeMetrics(state.pricePct, state.yieldPct, state.costPct, state.areaPct, false);
+
+        renderChipStyles();
+
+        // Update slider readouts
+        document.getElementById('val-rainfall').textContent = '300–' + state.maxRainfall.toLocaleString('en-IN') + ' mm';
+        document.getElementById('val-temp').textContent = '12–' + state.maxTemp + ' °C';
+        document.getElementById('val-price').textContent = (state.pricePct > 0 ? '+' : '') + state.pricePct + '%';
+        document.getElementById('val-yield').textContent = (state.yieldPct > 0 ? '+' : '') + state.yieldPct + '%';
+        document.getElementById('val-cost').textContent = (state.costPct > 0 ? '+' : '') + state.costPct + '%';
+        document.getElementById('val-area').textContent = (state.areaPct > 0 ? '+' : '') + state.areaPct + '%';
+
+        // Badges
+        var farmStr = sim.totalFarms.toLocaleString('en-IN') + ' farms';
+        var areaStr = Math.round(sim.totalArea).toLocaleString('en-IN') + ' ha';
+        document.getElementById('filter-farm-badge').textContent = farmStr;
+        document.getElementById('portfolio-summary-pill').textContent = farmStr + ' · ' + areaStr;
+
+        // 10 KPIs
+        document.getElementById('kpi-farms').textContent = sim.totalFarms.toLocaleString('en-IN');
+        var farmsDelta = base.totalFarms > 0 ? ((sim.totalFarms - base.totalFarms) / base.totalFarms) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-farms-delta'), farmsDelta, false);
+
+        document.getElementById('kpi-area').textContent = areaStr;
+        var areaDelta = base.totalArea > 0 ? ((sim.totalArea - base.totalArea) / base.totalArea) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-area-delta'), areaDelta, false);
+
+        document.getElementById('kpi-production').textContent = (sim.totalTonnes / 1e5).toFixed(1) + ' lakh t';
+        var prodDelta = base.totalTonnes > 0 ? ((sim.totalTonnes - base.totalTonnes) / base.totalTonnes) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-production-delta'), prodDelta, false);
+
+        document.getElementById('kpi-yield').textContent = sim.avgYield.toFixed(1) + ' t/ha';
+        var yieldDelta = base.avgYield > 0 ? ((sim.avgYield - base.avgYield) / base.avgYield) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-yield-delta'), yieldDelta, false);
+
+        document.getElementById('kpi-cost').textContent = formatCr(sim.totalCost);
+        var costDelta = base.totalCost > 0 ? ((sim.totalCost - base.totalCost) / base.totalCost) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-cost-delta'), costDelta, true);
+
+        document.getElementById('kpi-revenue').textContent = formatCr(sim.totalRevenue);
+        var revDelta = base.totalRevenue > 0 ? ((sim.totalRevenue - base.totalRevenue) / base.totalRevenue) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-revenue-delta'), revDelta, false);
+
+        document.getElementById('kpi-profit').textContent = formatCr(sim.totalProfit);
+        var profDelta = base.totalProfit !== 0 ? ((sim.totalProfit - base.totalProfit) / Math.abs(base.totalProfit)) * 100 : 0;
+        document.getElementById('kpi-profit-delta').textContent = formatPct(profDelta, true) + ' vs base';
+
+        document.getElementById('kpi-margin').textContent = sim.marginPct.toFixed(1) + '%';
+        var marginDiff = sim.marginPct - base.marginPct;
+        var marginEl = document.getElementById('kpi-margin-delta');
+        marginEl.textContent = (marginDiff > 0 ? '+' : '') + marginDiff.toFixed(1) + ' pts';
+        marginEl.className = Math.abs(marginDiff) < 0.05
+          ? 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums'
+          : marginDiff > 0
+          ? 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container tabular-nums'
+          : 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container tabular-nums';
+
+        document.getElementById('kpi-roi').textContent = Math.round(sim.roiPct) + '%';
+        var roiDiff = sim.roiPct - base.roiPct;
+        var roiEl = document.getElementById('kpi-roi-delta');
+        roiEl.textContent = (roiDiff > 0 ? '+' : '') + roiDiff.toFixed(1) + ' pts';
+        roiEl.className = Math.abs(roiDiff) < 0.05
+          ? 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums'
+          : roiDiff > 0
+          ? 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container tabular-nums'
+          : 'font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container tabular-nums';
+
+        document.getElementById('kpi-cost-ton').textContent = '₹' + Math.round(sim.costPerTon).toLocaleString('en-IN');
+        var cptDelta = base.costPerTon > 0 ? ((sim.costPerTon - base.costPerTon) / base.costPerTon) * 100 : 0;
+        setDeltaPill(document.getElementById('kpi-cost-ton-delta'), cptDelta, true);
+
+        // Chart 1: Grouped Bar Chart (Revenue vs Cost vs Profit by crop)
+        var cropList = ALL_CROPS.map(function (k) { return sim.byCrop[k]; }).filter(function (c) { return c.farms > 0; });
+        var maxMetric = Math.max.apply(null, cropList.map(function (c) { return Math.max(c.revenue, c.cost, Math.abs(c.profit)); }).concat([1]));
+        var groupedHtml = cropList.length ? '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm items-end pt-gutter-md">' + cropList.map(function (c) {
+          var revH = Math.max(6, Math.round((c.revenue / maxMetric) * 120));
+          var costH = Math.max(6, Math.round((c.cost / maxMetric) * 120));
+          var profH = Math.max(6, Math.round((Math.max(0, c.profit) / maxMetric) * 120));
+          var cropMeta = CROPS[c.crop];
+          return '<div class="flex flex-col items-center gap-gutter-xs">' +
+            '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + (c.revenue / 1e7).toFixed(0) + ' Cr</span>' +
+            '<div class="h-[124px] flex items-end gap-1">' +
+              '<div class="w-3 rounded-t bg-brand-green" style="height:' + revH + 'px" title="Revenue: ' + formatCr(c.revenue) + '"></div>' +
+              '<div class="w-3 rounded-t bg-delta-negative" style="height:' + costH + 'px" title="Cost: ' + formatCr(c.cost) + '"></div>' +
+              '<div class="w-3 rounded-t bg-accent-lime" style="height:' + profH + 'px" title="Profit: ' + formatCr(c.profit) + '"></div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1 pt-1">' +
+              '<span class="w-2 h-2 rounded-full ' + cropMeta.bgClass + '"></span>' +
+              '<span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">' + c.crop + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>' : '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No crops match active filters.</p>';
+        document.getElementById('chart-grouped-bars').innerHTML = groupedHtml;
+
+        // Chart 2: Donut Chart (Cost breakdown: Seed, Fertilizer, Pesticide, Labor, Irrigation)
+        var circumference = 2 * Math.PI * 70;
+        var offset = 0;
+        var segHtml = '';
+        var legendHtml = '';
+        COST_CATEGORIES.forEach(function (cat) {
+          var dash = cat.share * circumference;
+          var amt = sim.totalCost * cat.share;
+          segHtml += '<circle cx="100" cy="100" r="70" fill="none" stroke="' + cat.color + '" stroke-width="24" stroke-dasharray="' + dash.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="-' + offset.toFixed(2) + '" transform="rotate(-90 100 100)"></circle>';
+          offset += dash;
+          legendHtml += '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:' + cat.color + '"></span>' +
+              '<span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">' + cat.name + '</span>' +
+            '</div>' +
+            '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + Math.round(cat.share * 100) + '% · ' + formatCr(amt) + '</span>' +
+          '</div>';
+        });
+        document.getElementById('donut-segments').innerHTML = segHtml;
+        document.getElementById('donut-center-val').textContent = sim.totalCost > 0 ? '100%' : '0%';
+        document.getElementById('donut-center-sub').textContent = formatCr(sim.totalCost);
+        document.getElementById('donut-legend').innerHTML = legendHtml;
+
+        // Chart 3: Dual-Axis Line Chart (Profit & Productivity by Season)
+        var seasonData = SEASONS.map(function (s) {
+          var d = sim.bySeason[s];
+          return {
+            season: s,
+            profitCr: d.profit / 1e7,
+            yieldTHa: d.area > 0 ? d.tonnes / d.area : 0
+          };
+        });
+        var maxProfCr = Math.max.apply(null, seasonData.map(function (d) { return Math.max(0, d.profitCr); }).concat([10]));
+        var maxYield = Math.max.apply(null, seasonData.map(function (d) { return d.yieldTHa; }).concat([5]));
+        var xs = [70, 200, 330];
+        var topY = 24;
+        var botY = 136;
+        var profPts = seasonData.map(function (d, i) {
+          var y = botY - (Math.max(0, d.profitCr) / maxProfCr) * (botY - topY);
+          return { x: xs[i], y: y, val: d.profitCr.toFixed(0) + ' Cr', label: d.season };
+        });
+        var yldPts = seasonData.map(function (d, i) {
+          var y = botY - (d.yieldTHa / maxYield) * (botY - topY);
+          return { x: xs[i], y: y, val: d.yieldTHa.toFixed(1) + ' t/ha', label: d.season };
+        });
+        var profPoly = profPts.map(function (p) { return p.x + ',' + p.y.toFixed(1); }).join(' ');
+        var yldPoly = yldPts.map(function (p) { return p.x + ',' + p.y.toFixed(1); }).join(' ');
+        var lineSvg = '<svg viewBox="0 0 400 175" class="w-full h-48" role="img" aria-label="Profit and productivity by season">' +
+          '<line x1="40" y1="' + botY + '" x2="360" y2="' + botY + '" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"></line>' +
+          '<line x1="40" y1="' + ((topY + botY) / 2) + '" x2="360" y2="' + ((topY + botY) / 2) + '" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" stroke-width="1"></line>' +
+          '<line x1="40" y1="' + topY + '" x2="360" y2="' + topY + '" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" stroke-width="1"></line>' +
+          '<text x="34" y="' + (topY + 4) + '" text-anchor="end" class="fill-brand-green font-label text-[10px] tabular-nums">₹' + Math.round(maxProfCr) + '</text>' +
+          '<text x="34" y="' + (botY + 3) + '" text-anchor="end" class="fill-brand-green font-label text-[10px] tabular-nums">₹0</text>' +
+          '<text x="366" y="' + (topY + 4) + '" text-anchor="start" class="fill-crop-wheat font-label text-[10px] tabular-nums">' + maxYield.toFixed(0) + '</text>' +
+          '<text x="366" y="' + (botY + 3) + '" text-anchor="start" class="fill-crop-wheat font-label text-[10px] tabular-nums">0</text>' +
+          '<polyline fill="none" stroke="#1B5E20" stroke-width="2.5" points="' + profPoly + '"></polyline>' +
+          '<polyline fill="none" stroke="#E0A526" stroke-width="2.5" stroke-dasharray="5 3" points="' + yldPoly + '"></polyline>' +
+          profPts.map(function (p) {
+            return '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#1B5E20"></circle>' +
+              '<text x="' + p.x + '" y="' + (p.y - 9).toFixed(1) + '" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[10px] tabular-nums">₹' + p.val + '</text>';
+          }).join('') +
+          yldPts.map(function (p) {
+            return '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#E0A526"></circle>' +
+              '<text x="' + p.x + '" y="' + (p.y + 15).toFixed(1) + '" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[10px] tabular-nums">' + p.val + '</text>';
+          }).join('') +
+          profPts.map(function (p) {
+            return '<text x="' + p.x + '" y="164" text-anchor="middle" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px]">' + p.label + '</text>';
+          }).join('') +
+        '</svg>';
+        document.getElementById('chart-season-line').innerHTML = lineSvg;
+
+        // Chart 4: ROI Heatmap (Crop x Region)
+        var heatmapHtml = '<table class="w-full border-collapse text-center"><thead><tr>' +
+          '<th class="py-1.5 px-2 text-left font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Crop</th>' +
+          REGIONS.map(function (r) {
+            return '<th class="py-1.5 px-2 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + r + '</th>';
+          }).join('') +
+        '</tr></thead><tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">' +
+        ALL_CROPS.map(function (crop) {
+          var cropMeta = CROPS[crop];
+          return '<tr><td class="py-1.5 px-2 text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ' + cropMeta.bgClass + '"></span>' + crop + '</span></td>' +
+            REGIONS.map(function (r) {
+              var cell = sim.byCropRegion[crop][r];
+              if (!cell || cell.farms === 0 || cell.cost <= 0) {
+                return '<td class="p-1"><span class="block py-1.5 px-1 rounded font-label text-label-sm tabular-nums bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>';
+              }
+              var roi = (cell.profit / cell.cost) * 100;
+              var cls = roi >= 450
+                ? 'bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container'
+                : roi >= 350
+                ? 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
+                : 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+              return '<td class="p-1"><span class="block py-1.5 px-1 rounded font-label text-label-sm tabular-nums ' + cls + '">' + Math.round(roi) + '%</span></td>';
+            }).join('') +
+          '</tr>';
+        }).join('') + '</tbody></table>';
+        document.getElementById('chart-roi-heatmap').innerHTML = heatmapHtml;
+
+        // Key Insights (3 bullets with trophy, warning, lightbulb)
+        var sortedByRoi = cropList.slice().sort(function (a, b) {
+          var ra = a.cost > 0 ? a.profit / a.cost : 0;
+          var rb = b.cost > 0 ? b.profit / b.cost : 0;
+          return rb - ra;
+        });
+        var topCrop = sortedByRoi[0];
+        var lowCrop = sortedByRoi[sortedByRoi.length - 1];
+        var insights = [];
+        if (topCrop) {
+          var topRoi = topCrop.cost > 0 ? Math.round((topCrop.profit / topCrop.cost) * 100) : 0;
+          insights.push({
+            tone: 'positive',
+            icon: 'emoji_events',
+            title: topCrop.crop + ' delivers highest ROI (' + topRoi + '%)',
+            body: 'Generates ' + formatCr(topCrop.profit) + ' net profit across ' + topCrop.farms.toLocaleString('en-IN') + ' active farms.'
+          });
+        }
+        if (lowCrop) {
+          var lowRoi = lowCrop.cost > 0 ? Math.round((lowCrop.profit / lowCrop.cost) * 100) : 0;
+          insights.push({
+            tone: 'warning',
+            icon: 'warning',
+            title: lowCrop.crop + ' faces highest cost exposure',
+            body: formatCr(lowCrop.cost) + ' in input expenses (' + lowRoi + '% ROI); a 10% cost rise trims ' + formatCr(lowCrop.cost * 0.1) + '.'
+          });
+        }
+        insights.push({
+          tone: 'positive',
+          icon: 'lightbulb',
+          title: 'Price & yield lever upside',
+          body: 'A +5% market price lift across ' + areaStr + ' adds ' + formatCr(sim.totalRevenue * 0.05) + ' directly to net profit.'
+        });
+
+        var insightsHtml = insights.map(function (ins) {
+          var badgeCls = ins.tone === 'positive'
+            ? 'bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container'
+            : 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+          return '<li class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-start gap-gutter-sm">' +
+            '<span class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center ' + badgeCls + '">' +
+              '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">' + ins.icon + '</span>' +
+            '</span>' +
+            '<div class="flex flex-col gap-0.5">' +
+              '<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + ins.title + '</span>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + ins.body + '</p>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+        document.getElementById('insights-list').innerHTML = insightsHtml;
+
+        // Empty State vs Active Panels
+        var isEmpty = sim.totalFarms === 0;
+        var emptyEl = document.getElementById('empty-filter-state');
+        if (isEmpty && !state.loadingPreview) {
+          emptyEl.removeAttribute('hidden');
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.setAttribute('hidden', ''); });
+        } else {
+          emptyEl.setAttribute('hidden', '');
+          if (!state.loadingPreview) {
+            switchTab(state.tab, true);
+          }
+        }
+
+        // Costs Tab: Cards + Waterfall + Stacked Bar + Box Plot
+        document.getElementById('costs-breakdown-grid').innerHTML = COST_CATEGORIES.map(function (cat) {
+          var amt = sim.totalCost * cat.share;
+          return '<div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">' + cat.icon + '</span>' +
+              '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + Math.round(cat.share * 100) + '%</span>' +
+            '</div>' +
+            '<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + cat.name + '</span>' +
+            '<span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' + formatCr(amt) + '</span>' +
+          '</div>';
+        }).join('');
+
+        // Waterfall Chart (Revenue -> 5 cost heads -> Net Profit)
+        var revCr = sim.totalRevenue / 1e7;
+        var maxWf = Math.max(revCr, 1);
+        var wfSteps = [{ label: 'Gross Revenue', val: revCr, start: 0, end: revCr, color: 'bg-brand-green' }];
+        var running = revCr;
+        COST_CATEGORIES.forEach(function (cat) {
+          var cCr = (sim.totalCost * cat.share) / 1e7;
+          wfSteps.push({ label: '− ' + cat.name, val: -cCr, start: Math.max(0, running - cCr), end: running, color: 'bg-delta-negative' });
+          running -= cCr;
+        });
+        wfSteps.push({ label: 'Net Profit', val: sim.totalProfit / 1e7, start: 0, end: Math.max(0, sim.totalProfit / 1e7), color: 'bg-accent-lime' });
+
+        document.getElementById('chart-costs-waterfall').innerHTML = '<div class="grid grid-cols-7 gap-gutter-sm items-end min-w-[600px] pt-gutter-md">' + wfSteps.map(function (s) {
+          var botPct = Math.round((s.start / maxWf) * 140);
+          var hPct = Math.max(6, Math.round(((s.end - s.start) / maxWf) * 140));
+          return '<div class="flex flex-col items-center gap-1">' +
+            '<span class="font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' + (s.val >= 0 ? '' : '−') + '₹' + Math.abs(s.val).toFixed(1) + '</span>' +
+            '<div class="h-[150px] w-full flex items-end justify-center relative">' +
+              '<div class="w-10 rounded ' + s.color + '" style="margin-bottom:' + botPct + 'px;height:' + hPct + 'px"></div>' +
+            '</div>' +
+            '<span class="font-label text-label-sm text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">' + s.label + '</span>' +
+          '</div>';
+        }).join('') + '</div>';
+
+        // Stacked Bar: Cost per Hectare by Crop
+        var maxCostHa = Math.max.apply(null, cropList.map(function (c) { return c.area > 0 ? c.cost / c.area : 0; }).concat([1]));
+        document.getElementById('chart-costs-stacked').innerHTML = cropList.map(function (c) {
+          var costHa = c.area > 0 ? c.cost / c.area : 0;
+          var totalW = Math.max(10, Math.round((costHa / maxCostHa) * 100));
+          return '<div class="flex flex-col gap-1">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">' + c.crop + '</span>' +
+              '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">₹' + Math.round(costHa).toLocaleString('en-IN') + '/ha</span>' +
+            '</div>' +
+            '<div class="w-full h-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden flex">' +
+              COST_CATEGORIES.map(function (cat) {
+                var segW = (totalW * cat.share).toFixed(1);
+                return '<div class="h-full" style="width:' + segW + '%;background-color:' + cat.color + '" title="' + cat.name + ': ' + Math.round(cat.share * 100) + '%"></div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Box Plot: Profit per Farm by Farmer Type (Small, Medium, Large)
+        var farmerStats = ALL_FARMERS.map(function (ft) {
+          var rows = sim.filtered.filter(function (c) { return c.farmer === ft; });
+          var vals = rows.map(function (c) {
+            var aM = 1 + state.areaPct / 100;
+            var yM = 1 + state.yieldPct / 100;
+            var pM = 1 + state.pricePct / 100;
+            var cM = 1 + state.costPct / 100;
+            var prof = (c.revenue * aM * yM * pM) - (c.cost * aM * cM);
+            return c.farms > 0 ? (prof / c.farms) / 1e5 : 0; // ₹ Lakhs per farm
+          }).sort(function (a, b) { return a - b; });
+          if (!vals.length) return { type: ft, min: 0, q1: 0, med: 0, q3: 0, max: 0 };
+          return {
+            type: ft,
+            min: vals[0],
+            q1: vals[Math.floor(vals.length * 0.25)],
+            med: vals[Math.floor(vals.length * 0.5)],
+            q3: vals[Math.floor(vals.length * 0.75)],
+            max: vals[vals.length - 1]
+          };
+        });
+        var maxBox = Math.max.apply(null, farmerStats.map(function (s) { return s.max; }).concat([1]));
+        document.getElementById('chart-costs-boxplot').innerHTML = '<div class="flex flex-col gap-gutter-md">' + farmerStats.map(function (s) {
+          var minP = Math.max(0, (s.min / maxBox) * 100);
+          var q1P = Math.max(0, (s.q1 / maxBox) * 100);
+          var medP = Math.max(0, (s.med / maxBox) * 100);
+          var q3P = Math.max(q1P + 4, (s.q3 / maxBox) * 100);
+          var maxP = Math.max(q3P, (s.max / maxBox) * 100);
+          return '<div class="flex flex-col gap-1">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">' + s.type + ' Farms</span>' +
+              '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Median ₹' + s.med.toFixed(1) + 'L · Range ₹' + s.min.toFixed(1) + 'L–₹' + s.max.toFixed(1) + 'L</span>' +
+            '</div>' +
+            '<div class="relative h-6 bg-light-surface-container dark:bg-dark-surface-container rounded flex items-center">' +
+              '<div class="absolute h-0.5 bg-light-on-surface-variant dark:bg-dark-on-surface-variant" style="left:' + minP.toFixed(1) + '%;width:' + (maxP - minP).toFixed(1) + '%"></div>' +
+              '<div class="absolute h-4 rounded bg-light-primary-container dark:bg-dark-primary-container border border-brand-green" style="left:' + q1P.toFixed(1) + '%;width:' + (q3P - q1P).toFixed(1) + '%"></div>' +
+              '<div class="absolute h-5 w-1 bg-brand-green rounded" style="left:' + medP.toFixed(1) + '%"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>';
+
+        // Geography Tab
+        document.getElementById('geo-cards-grid').innerHTML = Object.values(sim.byRegion).map(function (r) {
+          var mgn = r.revenue > 0 ? (r.profit / r.revenue) * 100 : 0;
+          return '<div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">' +
+            '<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + r.region + '</span>' +
+            '<span class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + r.farms.toLocaleString('en-IN') + ' farms · ' + Math.round(r.area).toLocaleString('en-IN') + ' ha</span>' +
+            '<div class="flex items-baseline justify-between pt-gutter-xs">' +
+              '<span class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary">' + formatCr(r.profit) + '</span>' +
+              '<span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + mgn.toFixed(1) + '% margin</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Scenarios Tab: Base vs A vs B Comparison + Grouped Bar + Tornado
+        function evalScenario(cfg) {
+          var m = computeMetrics(cfg.pricePct, cfg.yieldPct, cfg.costPct, cfg.areaPct, false);
+          var lossFarms = 0;
+          var pM = 1 + cfg.pricePct / 100, yM = 1 + cfg.yieldPct / 100, cM = 1 + cfg.costPct / 100, aM = 1 + cfg.areaPct / 100;
+          m.filtered.forEach(function (c) {
+            var prof = (c.revenue * aM * yM * pM) - (c.cost * aM * cM);
+            if (prof < 0) lossFarms += c.farms;
+          });
+          m.lossFarms = lossFarms;
+          return m;
+        }
+        var mBase = evalScenario(state.scenarioSlots.Base);
+        var mA = evalScenario(state.scenarioSlots.A);
+        var mB = evalScenario(state.scenarioSlots.B);
+
+        function sliderChips(cfg) {
+          return '<div class="flex flex-wrap gap-1 mt-1">' +
+            '<span class="font-label text-[10px] px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container tabular-nums">P ' + (cfg.pricePct >= 0 ? '+' : '') + cfg.pricePct + '%</span>' +
+            '<span class="font-label text-[10px] px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container tabular-nums">Y ' + (cfg.yieldPct >= 0 ? '+' : '') + cfg.yieldPct + '%</span>' +
+            '<span class="font-label text-[10px] px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container tabular-nums">C ' + (cfg.costPct >= 0 ? '+' : '') + cfg.costPct + '%</span>' +
+            '<span class="font-label text-[10px] px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container tabular-nums">A ' + (cfg.areaPct >= 0 ? '+' : '') + cfg.areaPct + '%</span>' +
+          '</div>';
+        }
+        function diffBadge(val, ref, inverse) {
+          var pct = ref !== 0 ? ((val - ref) / Math.abs(ref)) * 100 : 0;
+          if (Math.abs(pct) < 0.05) return '<span class="ml-1.5 font-label text-[11px] px-1.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container tabular-nums">0.0%</span>';
+          var good = inverse ? pct < 0 : pct > 0;
+          var cls = good ? 'bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container' : 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+          return '<span class="ml-1.5 font-label text-[11px] px-1.5 py-0.5 rounded-full ' + cls + ' tabular-nums">' + (pct > 0 ? '+' : '') + pct.toFixed(1) + '%</span>';
+        }
+
+        var compRows = [
+          { label: 'Revenue', b: formatCr(mBase.totalRevenue), a: formatCr(mA.totalRevenue) + diffBadge(mA.totalRevenue, mBase.totalRevenue, false), b2: formatCr(mB.totalRevenue) + diffBadge(mB.totalRevenue, mBase.totalRevenue, false) },
+          { label: 'Cost', b: formatCr(mBase.totalCost), a: formatCr(mA.totalCost) + diffBadge(mA.totalCost, mBase.totalCost, true), b2: formatCr(mB.totalCost) + diffBadge(mB.totalCost, mBase.totalCost, true) },
+          { label: 'Net Profit', b: formatCr(mBase.totalProfit), a: formatCr(mA.totalProfit) + diffBadge(mA.totalProfit, mBase.totalProfit, false), b2: formatCr(mB.totalProfit) + diffBadge(mB.totalProfit, mBase.totalProfit, false) },
+          { label: 'Margin %', b: mBase.marginPct.toFixed(1) + '%', a: mA.marginPct.toFixed(1) + '%' + diffBadge(mA.marginPct, mBase.marginPct, false), b2: mB.marginPct.toFixed(1) + '%' + diffBadge(mB.marginPct, mBase.marginPct, false) },
+          { label: 'ROI %', b: Math.round(mBase.roiPct) + '%', a: Math.round(mA.roiPct) + '%' + diffBadge(mA.roiPct, mBase.roiPct, false), b2: Math.round(mB.roiPct) + '%' + diffBadge(mB.roiPct, mBase.roiPct, false) },
+          { label: 'Loss-making farms', b: mBase.lossFarms.toLocaleString('en-IN'), a: mA.lossFarms.toLocaleString('en-IN'), b2: mB.lossFarms.toLocaleString('en-IN') }
+        ];
+
+        document.getElementById('scenarios-comparison-table').innerHTML = '<table class="w-full text-left border-collapse"><thead><tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">' +
+          '<th class="py-2 px-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Metric</th>' +
+          '<th class="py-2 px-3 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Base (Gray)' + sliderChips(state.scenarioSlots.Base) + '</th>' +
+          '<th class="py-2 px-3 font-label text-label-sm text-crop-cotton">Scenario A: ' + state.scenarioSlots.A.name + sliderChips(state.scenarioSlots.A) + '</th>' +
+          '<th class="py-2 px-3 font-label text-label-sm text-crop-maize">Scenario B: ' + state.scenarioSlots.B.name + sliderChips(state.scenarioSlots.B) + '</th>' +
+        '</tr></thead><tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">' +
+        compRows.map(function (r) {
+          return '<tr><td class="py-2.5 px-3 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">' + r.label + '</td>' +
+            '<td class="py-2.5 px-3 font-body text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' + r.b + '</td>' +
+            '<td class="py-2.5 px-3 font-body text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' + r.a + '</td>' +
+            '<td class="py-2.5 px-3 font-body text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' + r.b2 + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+        // Grouped Bar Chart comparing Base, A, B
+        var scenMax = Math.max(mBase.totalRevenue, mA.totalRevenue, mB.totalRevenue, 1);
+        var scenGroups = [
+          { name: 'Base', m: mBase, dot: 'bg-light-on-surface-variant' },
+          { name: 'Scenario A', m: mA, dot: 'bg-crop-cotton' },
+          { name: 'Scenario B', m: mB, dot: 'bg-crop-maize' }
+        ];
+        document.getElementById('chart-scenarios-grouped').innerHTML = '<div class="grid grid-cols-3 gap-gutter-md items-end pt-gutter-md">' + scenGroups.map(function (g) {
+          var rH = Math.max(8, Math.round((g.m.totalRevenue / scenMax) * 130));
+          var cH = Math.max(8, Math.round((g.m.totalCost / scenMax) * 130));
+          var pH = Math.max(8, Math.round((Math.max(0, g.m.totalProfit) / scenMax) * 130));
+          return '<div class="flex flex-col items-center gap-gutter-xs">' +
+            '<span class="font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' + formatCr(g.m.totalProfit) + '</span>' +
+            '<div class="h-[135px] flex items-end gap-1.5">' +
+              '<div class="w-4 rounded-t bg-brand-green" style="height:' + rH + 'px" title="Revenue: ' + formatCr(g.m.totalRevenue) + '"></div>' +
+              '<div class="w-4 rounded-t bg-delta-negative" style="height:' + cH + 'px" title="Cost: ' + formatCr(g.m.totalCost) + '"></div>' +
+              '<div class="w-4 rounded-t bg-accent-lime" style="height:' + pH + 'px" title="Profit: ' + formatCr(g.m.totalProfit) + '"></div>' +
+            '</div>' +
+            '<span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"><span class="w-2 h-2 rounded-full ' + g.dot + '"></span>' + g.name + '</span>' +
+          '</div>';
+        }).join('') + '</div>';
+
+        // Tornado Chart: Profit Sensitivity (±10%)
+        var drivers = [
+          { name: 'Market Price (±10%)', low: computeMetrics(-10, 0, 0, 0, false).totalProfit - mBase.totalProfit, high: computeMetrics(10, 0, 0, 0, false).totalProfit - mBase.totalProfit },
+          { name: 'Crop Yield (±10%)', low: computeMetrics(0, -10, 0, 0, false).totalProfit - mBase.totalProfit, high: computeMetrics(0, 10, 0, 0, false).totalProfit - mBase.totalProfit },
+          { name: 'Cultivated Area (±10%)', low: computeMetrics(0, 0, 0, -10, false).totalProfit - mBase.totalProfit, high: computeMetrics(0, 0, 0, 10, false).totalProfit - mBase.totalProfit },
+          { name: 'Input Cost (±10%)', low: computeMetrics(0, 0, 10, 0, false).totalProfit - mBase.totalProfit, high: computeMetrics(0, 0, -10, 0, false).totalProfit - mBase.totalProfit }
+        ];
+        var maxTorn = Math.max.apply(null, drivers.map(function (d) { return Math.max(Math.abs(d.low), Math.abs(d.high)); }).concat([1]));
+        document.getElementById('chart-scenarios-tornado').innerHTML = drivers.map(function (d) {
+          var lW = Math.max(4, Math.round((Math.abs(d.low) / maxTorn) * 48));
+          var hW = Math.max(4, Math.round((Math.abs(d.high) / maxTorn) * 48));
+          return '<div class="flex flex-col gap-1">' +
+            '<div class="flex justify-between font-label text-label-sm">' +
+              '<span class="text-delta-negative tabular-nums">' + formatCr(d.low) + '</span>' +
+              '<span class="text-light-on-surface dark:text-dark-on-surface">' + d.name + '</span>' +
+              '<span class="text-delta-positive tabular-nums">+' + formatCr(d.high) + '</span>' +
+            '</div>' +
+            '<div class="relative h-4 bg-light-surface-container dark:bg-dark-surface-container rounded flex items-center">' +
+              '<div class="w-1/2 flex justify-end"><div class="h-3 rounded-l bg-delta-negative" style="width:' + (lW * 2) + '%"></div></div>' +
+              '<div class="w-0.5 h-5 bg-light-outline-variant dark:bg-dark-outline-variant"></div>' +
+              '<div class="w-1/2 flex justify-start"><div class="h-3 rounded-r bg-delta-positive" style="width:' + (hW * 2) + '%"></div></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Insights Tab: 6 Structured Cards + Break-Even Table + Type Filter
+        var wheatCrop = sim.byCrop.Wheat;
+        var sugarCrop = sim.byCrop.Sugarcane;
+        var wheatRoi = wheatCrop && wheatCrop.cost > 0 ? Math.round((wheatCrop.profit / wheatCrop.cost) * 100) : 190;
+        var sugarRoi = sugarCrop && sugarCrop.cost > 0 ? Math.round((sugarCrop.profit / sugarCrop.cost) * 100) : 800;
+        var largestCost = COST_CATEGORIES[0];
+        var tenPctSave = sim.totalCost * largestCost.share * 0.1;
+        var shiftGain = (wheatCrop && sugarCrop && wheatCrop.area > 0 && sugarCrop.area > 0)
+          ? (wheatCrop.area * 0.1) * ((sugarCrop.profit / sugarCrop.area) - (wheatCrop.profit / wheatCrop.area))
+          : 142000000;
+
+        var breakEvenRows = cropList.map(function (c) {
+          var bePrice = c.tonnes > 0 ? c.cost / c.tonnes : 0;
+          var actPrice = c.tonnes > 0 ? c.revenue / c.tonnes : 1;
+          var beYield = c.area > 0 && actPrice > 0 ? (c.cost / c.area) / actPrice : 0;
+          var safety = c.revenue > 0 ? ((c.revenue - c.cost) / c.revenue) * 100 : 0;
+          return '<tr>' +
+            '<td class="py-1 px-2 font-label text-label-sm">' + c.crop + '</td>' +
+            '<td class="py-1 px-2 font-body text-body-sm tabular-nums text-right">₹' + Math.round(bePrice).toLocaleString('en-IN') + '/t</td>' +
+            '<td class="py-1 px-2 font-body text-body-sm tabular-nums text-right">' + beYield.toFixed(1) + ' t/ha</td>' +
+            '<td class="py-1 px-2"><div class="flex items-center gap-1.5"><div class="w-16 h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"><div class="h-full bg-brand-green rounded-full" style="width:' + Math.max(0, Math.min(100, safety)).toFixed(0) + '%"></div></div><span class="font-label text-[11px] tabular-nums">' + safety.toFixed(0) + '%</span></div></td>' +
+          '</tr>';
+        }).join('');
+
+        var fullInsightCards = [
+          {
+            type: 'Profit', tone: 'positive', icon: 'emoji_events',
+            title: 'Best performer: ' + (topCrop ? topCrop.crop : 'Sugarcane') + ' leads ROI (' + (topCrop ? Math.round((topCrop.profit / topCrop.cost) * 100) : sugarRoi) + '%)',
+            body: 'Sugarcane delivers the highest return on input spend across active cohorts, generating ' + formatCr(sugarCrop ? sugarCrop.profit : 0) + ' net profit.'
+          },
+          {
+            type: 'Risk', tone: 'warning', icon: 'warning',
+            title: 'Warning: ' + (lowCrop ? lowCrop.crop : 'Wheat') + ' has the lowest ROI (' + (lowCrop ? Math.round((lowCrop.profit / lowCrop.cost) * 100) : wheatRoi) + '%)',
+            body: 'Lower margin cushion makes this crop more vulnerable to input inflation or mandi price dips.'
+          },
+          {
+            type: 'Cost', tone: 'positive', icon: 'savings',
+            title: 'Cost saving: ' + largestCost.name + ' is the largest cost head',
+            body: 'Accounts for ' + Math.round(largestCost.share * 100) + '% of total spend. A 10% efficiency cut saves ' + formatCr(tenPctSave) + ' directly.'
+          },
+          {
+            type: 'Risk', tone: 'warning', icon: 'shield',
+            title: 'Risk: ' + mA.lossFarms.toLocaleString('en-IN') + ' farms loss-making under Scenario A',
+            body: 'Current baseline has ' + mBase.lossFarms.toLocaleString('en-IN') + ' loss-making farms; stress-testing Scenario A highlights downside exposure.'
+          },
+          {
+            type: 'Opportunity', tone: 'positive', icon: 'lightbulb',
+            title: 'Recommendation: Shift 10% Wheat area to Sugarcane',
+            body: 'Reallocating 10% of Wheat acreage adds ' + formatCr(Math.max(0, shiftGain)) + ' net profit.',
+            extra: '<div class="mt-2 flex flex-col gap-1"><div class="flex justify-between font-label text-[11px]"><span>Before: ' + formatCr(sim.totalProfit) + '</span><span class="text-delta-positive">After: ' + formatCr(sim.totalProfit + Math.max(0, shiftGain)) + '</span></div><div class="w-full h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden flex"><div class="h-full bg-light-on-surface-variant/40" style="width:82%"></div><div class="h-full bg-brand-green" style="width:18%"></div></div></div>'
+          },
+          {
+            type: 'Profit', tone: 'positive', icon: 'balance',
+            title: 'Break-even price & yield safety margin',
+            body: 'Per-crop break-even thresholds vs current market realization:',
+            extra: '<div class="mt-2 overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"><th class="py-1 px-2 font-label text-[11px]">Crop</th><th class="py-1 px-2 font-label text-[11px] text-right">BE Price</th><th class="py-1 px-2 font-label text-[11px] text-right">BE Yield</th><th class="py-1 px-2 font-label text-[11px]">Safety</th></tr></thead><tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">' + breakEvenRows + '</tbody></table></div>'
+          }
+        ];
+
+        var visibleInsights = fullInsightCards.filter(function (c) {
+          return state.insightFilter === 'All' || c.type === state.insightFilter;
+        });
+
+        document.getElementById('insights-full-list').innerHTML = visibleInsights.map(function (ins) {
+          var badgeCls = ins.tone === 'positive'
+            ? 'bg-light-positive-container dark:bg-dark-positive-container text-light-on-positive-container dark:text-dark-on-positive-container'
+            : 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+          return '<article class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-gutter-sm">' +
+            '<span class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center ' + badgeCls + '">' +
+              '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + ins.icon + '</span>' +
+            '</span>' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + ins.title + '</span>' +
+                '<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">' + ins.type + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + ins.body + '</p>' +
+              (ins.extra || '') +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        // Data Table Tab (20 columns, searchable, sortable, paginated)
+        var pMult = 1 + state.pricePct / 100;
+        var yMult = 1 + state.yieldPct / 100;
+        var cMult = 1 + state.costPct / 100;
+        var aMult = 1 + state.areaPct / 100;
+
+        var DATA_COLS = [
+          { key: 'id', label: 'Farm ID', align: 'left' },
+          { key: 'crop', label: 'Crop', align: 'left' },
+          { key: 'season', label: 'Season', align: 'left' },
+          { key: 'region', label: 'Region', align: 'left' },
+          { key: 'district', label: 'District', align: 'left' },
+          { key: 'farmer', label: 'Farmer Type', align: 'left' },
+          { key: 'soil', label: 'Soil Type', align: 'left' },
+          { key: 'area', label: 'Area (ha)', align: 'right' },
+          { key: 'rainfall', label: 'Rainfall (mm)', align: 'right' },
+          { key: 'temp', label: 'Temp (°C)', align: 'right' },
+          { key: 'yield', label: 'Yield (t/ha)', align: 'right' },
+          { key: 'tonnes', label: 'Production (t)', align: 'right' },
+          { key: 'price', label: 'Price (₹/t)', align: 'right' },
+          { key: 'revenue', label: 'Revenue (₹)', align: 'right' },
+          { key: 'seed', label: 'Seed (₹)', align: 'right' },
+          { key: 'fert', label: 'Fertilizer (₹)', align: 'right' },
+          { key: 'pest', label: 'Pesticide (₹)', align: 'right' },
+          { key: 'labor', label: 'Labor (₹)', align: 'right' },
+          { key: 'irrig', label: 'Irrigation (₹)', align: 'right' },
+          { key: 'profit', label: 'Net Profit (₹)', align: 'right' }
+        ];
+
+        var DISTRICTS = { North: 'Ludhiana', South: 'Thanjavur', East: 'Bardhaman', West: 'Nagpur', Central: 'Sehore' };
+        var dataRows = [];
+        sim.filtered.forEach(function (c, idx) {
+          for (var sub = 1; sub <= 5; sub++) {
+            var factor = 0.85 + sub * 0.06;
+            var area = (c.area / c.farms) * aMult * factor;
+            var tonnes = (c.tonnes / c.farms) * aMult * yMult * factor;
+            var yld = area > 0 ? tonnes / area : 0;
+            var rev = (c.revenue / c.farms) * aMult * yMult * pMult * factor;
+            var cost = (c.cost / c.farms) * aMult * cMult * factor;
+            var prof = rev - cost;
+            dataRows.push({
+              id: 'FRM-' + String(1000 + idx * 5 + sub),
+              crop: c.crop,
+              season: c.season,
+              region: c.region,
+              district: DISTRICTS[c.region] || c.region,
+              farmer: c.farmer,
+              soil: c.soil,
+              area: area,
+              rainfall: c.rainfall,
+              temp: c.temp,
+              yield: yld,
+              tonnes: tonnes,
+              price: tonnes > 0 ? rev / tonnes : 0,
+              revenue: rev,
+              seed: cost * 0.18,
+              fert: cost * 0.31,
+              pest: cost * 0.14,
+              labor: cost * 0.25,
+              irrig: cost * 0.12,
+              profit: prof
+            });
+          }
+        });
+
+        var q = (state.dataSearch || '').toLowerCase().trim();
+        if (q) {
+          dataRows = dataRows.filter(function (r) {
+            return r.id.toLowerCase().indexOf(q) !== -1 || r.crop.toLowerCase().indexOf(q) !== -1 || r.region.toLowerCase().indexOf(q) !== -1 || r.district.toLowerCase().indexOf(q) !== -1;
+          });
+        }
+
+        dataRows.sort(function (a, b) {
+          var va = a[state.dataSortKey], vb = b[state.dataSortKey];
+          var cmp = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb));
+          return state.dataSortDir === 'asc' ? cmp : -cmp;
+        });
+
+        var pageSize = 10;
+        var totalPages = Math.max(1, Math.ceil(dataRows.length / pageSize));
+        if (state.dataPage > totalPages) state.dataPage = totalPages;
+        var pageRows = dataRows.slice((state.dataPage - 1) * pageSize, state.dataPage * pageSize);
+
+        document.getElementById('data-active-count').textContent = 'Showing ' + sim.totalFarms.toLocaleString('en-IN') + ' active farm records';
+        document.getElementById('data-page-info').textContent = 'Page ' + state.dataPage + ' / ' + totalPages;
+        document.getElementById('data-table-head').innerHTML = '<tr>' + DATA_COLS.map(function (col) {
+          var arrow = state.dataSortKey === col.key ? (state.dataSortDir === 'asc' ? ' ▲' : ' ▼') : '';
+          return '<th class="py-2 px-3 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant ' + (col.align === 'right' ? 'text-right' : 'text-left') + '"><button type="button" data-sort-col="' + col.key + '" class="hover:text-light-primary dark:hover:text-dark-primary">' + col.label + arrow + '</button></th>';
+        }).join('') + '</tr>';
+
+        document.getElementById('data-table-body').innerHTML = pageRows.map(function (r) {
+          var cropMeta = CROPS[r.crop];
+          var profCls = r.profit >= 0 ? 'bg-light-positive-container/40 dark:bg-dark-positive-container/40 text-light-positive dark:text-dark-positive' : 'bg-light-error-container/40 dark:bg-dark-error-container/40 text-light-error dark:text-dark-error';
+          return '<tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">' +
+            '<td class="py-2 px-3 font-label text-label-sm tabular-nums">' + r.id + '</td>' +
+            '<td class="py-2 px-3 font-label text-label-sm"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ' + cropMeta.bgClass + '"></span>' + r.crop + '</span></td>' +
+            '<td class="py-2 px-3 font-body text-body-sm">' + r.season + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm">' + r.region + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm">' + r.district + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm">' + r.farmer + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm">' + r.soil + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">' + r.area.toFixed(1) + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">' + r.rainfall + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">' + r.temp + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">' + r.yield.toFixed(1) + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">' + r.tonnes.toFixed(1) + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.price).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.revenue).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.seed).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.fert).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.pest).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.labor).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-body text-body-sm tabular-nums text-right">₹' + Math.round(r.irrig).toLocaleString('en-IN') + '</td>' +
+            '<td class="py-2 px-3 font-label text-label-sm tabular-nums text-right ' + profCls + '">₹' + Math.round(r.profit).toLocaleString('en-IN') + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function switchTab(target, skipRender) {
+        state.tab = target;
+        document.querySelectorAll('.nav-tab').forEach(function (t) {
+          var active = t.getAttribute('data-tab') === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.className = active
+            ? 'nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-left transition-colors duration-state-change ease-state-change'
+            : 'nav-tab w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low text-left transition-colors duration-state-change ease-state-change';
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          if (p.id === 'panel-' + target && !state.loadingPreview) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+        if (!skipRender) closeDrawer();
+      }
+
+      function openDrawer() {
+        document.getElementById('sidebar-drawer').classList.remove('-translate-x-full');
+        document.getElementById('drawer-backdrop').removeAttribute('hidden');
+      }
+      function closeDrawer() {
+        document.getElementById('sidebar-drawer').classList.add('-translate-x-full');
+        document.getElementById('drawer-backdrop').setAttribute('hidden', '');
+      }
+
+      function applyScenario(key) {
+        var sc = SCENARIOS[key];
+        if (!sc) return;
+        state.scenario = key;
+        state.pricePct = sc.pricePct;
+        state.yieldPct = sc.yieldPct;
+        state.costPct = sc.costPct;
+        state.areaPct = sc.areaPct;
+        document.getElementById('slider-price').value = sc.pricePct;
+        document.getElementById('slider-yield').value = sc.yieldPct;
+        document.getElementById('slider-cost').value = sc.costPct;
+        document.getElementById('slider-area').value = sc.areaPct;
+        document.getElementById('scenario-select').value = key;
+        render();
+      }
+
+      function resetAll() {
+        state.filters.crop = new Set(ALL_CROPS);
+        state.filters.season = new Set(ALL_SEASONS);
+        state.filters.region = new Set(ALL_REGIONS);
+        state.filters.farmer = new Set(ALL_FARMERS);
+        state.filters.soil = new Set(ALL_SOILS);
+        state.maxRainfall = 2500;
+        state.maxTemp = 40;
+        document.getElementById('slider-rainfall').value = 2500;
+        document.getElementById('slider-temp').value = 40;
+        applyScenario('baseline');
+      }
+
+      // Initialize extra state properties
+      state.loadingPreview = false;
+      state.insightFilter = 'All';
+      state.dataSearch = '';
+      state.dataSortKey = 'profit';
+      state.dataSortDir = 'desc';
+      state.dataPage = 1;
+      state.scenarioSlots = {
+        Base: { name: 'Base', pricePct: 0, yieldPct: 0, costPct: 0, areaPct: 0 },
+        A: { name: 'Drought Stress', pricePct: 0, yieldPct: -20, costPct: 0, areaPct: 0 },
+        B: { name: 'Best Case', pricePct: 15, yieldPct: 15, costPct: -10, areaPct: 5 }
+      };
+
+      // Mobile Drawer Controls
+      document.getElementById('btn-open-drawer').addEventListener('click', openDrawer);
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+      // Loading Skeleton Preview Toggle
+      document.getElementById('btn-preview-loading').addEventListener('click', function (e) {
+        state.loadingPreview = !state.loadingPreview;
+        e.currentTarget.setAttribute('aria-pressed', state.loadingPreview ? 'true' : 'false');
+        var skel = document.getElementById('loading-skeleton-view');
+        if (state.loadingPreview) {
+          skel.removeAttribute('hidden');
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.setAttribute('hidden', ''); });
+        } else {
+          skel.setAttribute('hidden', '');
+          render();
+        }
+      });
+
+      // Tab Switching
+      document.querySelectorAll('.nav-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+      document.getElementById('btn-view-all-insights').addEventListener('click', function () {
+        switchTab('insights');
+      });
+
+      // Multi-select filter chips
+      document.querySelectorAll('.filter-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var grp = btn.getAttribute('data-filter-group');
+          var val = btn.getAttribute('data-value');
+          if (!state.filters[grp]) return;
+          if (state.filters[grp].has(val)) {
+            state.filters[grp].delete(val);
+          } else {
+            state.filters[grp].add(val);
+          }
+          state.dataPage = 1;
+          render();
+        });
+      });
+
+      // Climate & What-if Sliders
+      document.getElementById('slider-rainfall').addEventListener('input', function (e) { state.maxRainfall = parseInt(e.target.value, 10); render(); });
+      document.getElementById('slider-temp').addEventListener('input', function (e) { state.maxTemp = parseInt(e.target.value, 10); render(); });
+      document.getElementById('slider-price').addEventListener('input', function (e) { state.pricePct = parseInt(e.target.value, 10); state.scenario = 'custom'; render(); });
+      document.getElementById('slider-yield').addEventListener('input', function (e) { state.yieldPct = parseInt(e.target.value, 10); state.scenario = 'custom'; render(); });
+      document.getElementById('slider-cost').addEventListener('input', function (e) { state.costPct = parseInt(e.target.value, 10); state.scenario = 'custom'; render(); });
+      document.getElementById('slider-area').addEventListener('input', function (e) { state.areaPct = parseInt(e.target.value, 10); state.scenario = 'custom'; render(); });
+
+      // Scenario Dropdown & Presets
+      document.getElementById('scenario-select').addEventListener('change', function (e) { applyScenario(e.target.value); });
+      document.getElementById('btn-save-scenario').addEventListener('click', function () {
+        var slot = document.getElementById('save-target-select').value;
+        state.scenarioSlots[slot] = { name: 'Custom', pricePct: state.pricePct, yieldPct: state.yieldPct, costPct: state.costPct, areaPct: state.areaPct };
+        render();
+      });
+      var PRESET_MAP = {
+        drought: { name: 'Drought', pricePct: 0, yieldPct: -20, costPct: 0, areaPct: 0 },
+        crash: { name: 'Price Crash', pricePct: -15, yieldPct: 0, costPct: 0, areaPct: 0 },
+        inflation: { name: 'Input Inflation', pricePct: 0, yieldPct: 0, costPct: 20, areaPct: 0 },
+        best: { name: 'Best Case', pricePct: 15, yieldPct: 15, costPct: -10, areaPct: 5 }
+      };
+      document.querySelectorAll('.scenario-preset-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = PRESET_MAP[btn.getAttribute('data-preset-slot')];
+          var slot = document.getElementById('save-target-select').value;
+          if (p) {
+            state.scenarioSlots[slot] = Object.assign({}, p);
+            render();
+          }
+        });
+      });
+
+      // Insights Type Filter
+      document.querySelectorAll('.insight-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.insightFilter = btn.getAttribute('data-insight-filter');
+          document.querySelectorAll('.insight-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-insight-filter') === state.insightFilter;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container'
+              : 'insight-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          });
+          render();
+        });
+      });
+
+      // Data Table Search, Sort, Pagination
+      document.getElementById('data-search').addEventListener('input', function (e) {
+        state.dataSearch = e.target.value;
+        state.dataPage = 1;
+        render();
+      });
+      document.getElementById('data-table-head').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sort-col]');
+        if (!btn) return;
+        var key = btn.getAttribute('data-sort-col');
+        if (state.dataSortKey === key) {
+          state.dataSortDir = state.dataSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.dataSortKey = key;
+          state.dataSortDir = 'desc';
+        }
+        render();
+      });
+      document.getElementById('data-prev-page').addEventListener('click', function () {
+        if (state.dataPage > 1) { state.dataPage--; render(); }
+      });
+      document.getElementById('data-next-page').addEventListener('click', function () {
+        state.dataPage++; render();
+      });
+
+      // Reset buttons
+      document.getElementById('btn-reset').addEventListener('click', resetAll);
+      document.getElementById('btn-reset-all').addEventListener('click', resetAll);
+      document.getElementById('btn-empty-reset').addEventListener('click', resetAll);
+
+      // CSV Toast
+      document.getElementById('btn-download-csv').addEventListener('click', function () {
+        var sim = computeMetrics(state.pricePct, state.yieldPct, state.costPct, state.areaPct, false);
+        document.getElementById('csv-toast-text').textContent = 'CSV dataset ready for ' + sim.totalFarms.toLocaleString('en-IN') + ' farms (' + formatCr(sim.totalRevenue) + ' revenue, ' + formatCr(sim.totalProfit) + ' net profit).';
+        document.getElementById('csv-toast').removeAttribute('hidden');
+      });
+      document.getElementById('csv-toast-close').addEventListener('click', function () {
+        document.getElementById('csv-toast').setAttribute('hidden', '');
+      });
+
+      // Dark Mode Toggle
+      document.getElementById('btn-theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var isDark = root.classList.toggle('dark');
+        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Shared Chart Hover Tooltip
+      var tooltipEl = document.getElementById('chart-tooltip');
+      document.addEventListener('mousemove', function (e) {
+        var target = e.target.closest('[title]');
+        if (target && target.closest('#panel-overview, #panel-costs, #panel-scenarios')) {
+          var txt = target.getAttribute('title');
+          if (txt && txt.indexOf('₹') !== -1) {
+            document.getElementById('tooltip-label').textContent = txt.split(':')[0] || 'Metric';
+            document.getElementById('tooltip-value').textContent = txt.split(':').slice(1).join(':').trim();
+            tooltipEl.style.left = (e.clientX + 12) + 'px';
+            tooltipEl.style.top = (e.clientY + 12) + 'px';
+            tooltipEl.removeAttribute('hidden');
+            return;
+          }
+        }
+        tooltipEl.setAttribute('hidden', '');
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

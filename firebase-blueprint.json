@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "FarmRecord": {
+      "title": "Farm Record",
+      "description": "Validated agricultural farm or cohort record with derived financial and yield metrics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "crop": {
+          "type": "string",
+          "enum": ["Wheat", "Rice", "Maize", "Cotton", "Potato", "Sugarcane"]
+        },
+        "season": {
+          "type": "string",
+          "enum": ["Kharif", "Rabi", "Zaid"]
+        },
+        "region": {
+          "type": "string",
+          "enum": ["North", "South", "East", "West", "Central"]
+        },
+        "district": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "farmerType": {
+          "type": "string",
+          "enum": ["Small", "Medium", "Large"]
+        },
+        "soilType": {
+          "type": "string",
+          "enum": ["Clay", "Loamy", "Sandy", "Silt"]
+        },
+        "farmCount": { "type": "number" },
+        "area": { "type": "number" },
+        "rainfall": { "type": "number" },
+        "temp": { "type": "number" },
+        "tonnes": { "type": "number" },
+        "pricePerTon": { "type": "number" },
+        "yieldPerHa": { "type": "number" },
+        "revenue": { "type": "number" },
+        "seedCost": { "type": "number" },
+        "fertilizerCost": { "type": "number" },
+        "pesticideCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "irrigationCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "profit": { "type": "number" },
+        "marginPct": { "type": "number" },
+        "roiPct": { "type": "number" },
+        "costPerTon": { "type": "number" },
+        "visibility": {
+          "type": "string",
+          "enum": ["portfolio"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["seed", "manual", "csv"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "crop",
+        "season",
+        "region",
+        "district",
+        "farmerType",
+        "soilType",
+        "farmCount",
+        "area",
+        "rainfall",
+        "temp",
+        "tonnes",
+        "pricePerTon",
+        "yieldPerHa",
+        "revenue",
+        "seedCost",
+        "fertilizerCost",
+        "pesticideCost",
+        "laborCost",
+        "irrigationCost",
+        "totalCost",
+        "profit",
+        "marginPct",
+        "roiPct",
+        "costPerTon",
+        "visibility",
+        "source",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user profile storing RBAC role (viewer or editor) with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["viewer", "editor"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "SeedMeta": {
+      "title": "Seed Metadata",
+      "description": "Tracks one-time seeding state for the farms collection.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seedVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "recordCount": { "type": "number" },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seedVersion", "recordCount", "seededBy", "seededAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/farms/{farmId}": {
+      "schema": { "$ref": "#/entities/FarmRecord" },
+      "description": "Portfolio farm and cohort records readable by authenticated users and writable only by verified editors."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and RBAC role assignment with owner/admin-only PII reads."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Collection seeding metadata guarded by verified editor writes."
+    }
+  }
+}

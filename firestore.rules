@@ -1,0 +1,247 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Primitive Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isShortId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerified() && request.auth.token.email == 'varshith801@gmail.com';
+    }
+
+    function isEditor() {
+      return isBootstrapAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'editor'
+      );
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidCrop(val) {
+      return val is string && val in ['Wheat', 'Rice', 'Maize', 'Cotton', 'Potato', 'Sugarcane'];
+    }
+
+    function isValidSeason(val) {
+      return val is string && val in ['Kharif', 'Rabi', 'Zaid'];
+    }
+
+    function isValidRegion(val) {
+      return val is string && val in ['North', 'South', 'East', 'West', 'Central'];
+    }
+
+    function isValidFarmerType(val) {
+      return val is string && val in ['Small', 'Medium', 'Large'];
+    }
+
+    function isValidSoilType(val) {
+      return val is string && val in ['Clay', 'Loamy', 'Sandy', 'Silt'];
+    }
+
+    function isValidFarmSource(val) {
+      return val is string && val in ['seed', 'manual', 'csv'];
+    }
+
+    function isValidFarmRecord(data, farmId) {
+      return data.id == farmId
+        && isShortId(data.id)
+        && isValidCrop(data.crop)
+        && isValidSeason(data.season)
+        && isValidRegion(data.region)
+        && data.district is string && data.district.size() >= 1 && data.district.size() <= 80
+        && isValidFarmerType(data.farmerType)
+        && isValidSoilType(data.soilType)
+        && data.farmCount is number && data.farmCount >= 1 && data.farmCount <= 100000
+        && data.area is number && data.area >= 0.01 && data.area <= 1000000
+        && data.rainfall is number && data.rainfall >= 0 && data.rainfall <= 10000
+        && data.temp is number && data.temp >= -20 && data.temp <= 65
+        && data.tonnes is number && data.tonnes >= 0 && data.tonnes <= 10000000
+        && data.pricePerTon is number && data.pricePerTon >= 0 && data.pricePerTon <= 10000000
+        && data.yieldPerHa is number && data.yieldPerHa >= 0 && data.yieldPerHa <= 5000
+        && data.revenue is number && data.revenue >= 0 && data.revenue <= 100000000000
+        && data.seedCost is number && data.seedCost >= 0 && data.seedCost <= 100000000000
+        && data.fertilizerCost is number && data.fertilizerCost >= 0 && data.fertilizerCost <= 100000000000
+        && data.pesticideCost is number && data.pesticideCost >= 0 && data.pesticideCost <= 100000000000
+        && data.laborCost is number && data.laborCost >= 0 && data.laborCost <= 100000000000
+        && data.irrigationCost is number && data.irrigationCost >= 0 && data.irrigationCost <= 100000000000
+        && data.totalCost is number && data.totalCost >= 0 && data.totalCost <= 500000000000
+        && data.profit is number && data.profit >= -500000000000 && data.profit <= 500000000000
+        && data.marginPct is number && data.marginPct >= -10000 && data.marginPct <= 100
+        && data.roiPct is number && data.roiPct >= -100 && data.roiPct <= 100000
+        && data.costPerTon is number && data.costPerTon >= 0 && data.costPerTon <= 100000000
+        && data.visibility is string && data.visibility == 'portfolio'
+        && isValidFarmSource(data.source)
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function farmHasExactKeys(data) {
+      return data.keys().hasAll([
+        'id', 'crop', 'season', 'region', 'district', 'farmerType', 'soilType',
+        'farmCount', 'area', 'rainfall', 'temp', 'tonnes', 'pricePerTon',
+        'yieldPerHa', 'revenue', 'seedCost', 'fertilizerCost', 'pesticideCost',
+        'laborCost', 'irrigationCost', 'totalCost', 'profit', 'marginPct',
+        'roiPct', 'costPerTon', 'visibility', 'source', 'createdBy', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'crop', 'season', 'region', 'district', 'farmerType', 'soilType',
+        'farmCount', 'area', 'rainfall', 'temp', 'tonnes', 'pricePerTon',
+        'yieldPerHa', 'revenue', 'seedCost', 'fertilizerCost', 'pesticideCost',
+        'laborCost', 'irrigationCost', 'totalCost', 'profit', 'marginPct',
+        'roiPct', 'costPerTon', 'visibility', 'source', 'createdBy', 'createdAt', 'updatedAt'
+      ]);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.uid == userId
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role is string && data.role in ['viewer', 'editor']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function userHasExactKeys(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt']);
+    }
+
+    function isValidSeedMeta(data) {
+      return data.seeded is bool
+        && data.seedVersion is string && data.seedVersion.size() >= 1 && data.seedVersion.size() <= 40
+        && data.recordCount is number && data.recordCount >= 0 && data.recordCount <= 1000000
+        && isValidId(data.seededBy)
+        && data.seededAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function seedMetaHasExactKeys(data) {
+      return data.keys().hasAll(['seeded', 'seedVersion', 'recordCount', 'seededBy', 'seededAt', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'seedVersion', 'recordCount', 'seededBy', 'seededAt', 'updatedAt']);
+    }
+
+    // ---- /farms/{farmId} ----
+    match /farms/{farmId} {
+      allow get: if isSignedIn() && isShortId(farmId) && existing().visibility == 'portfolio';
+      allow list: if isSignedIn() && existing().visibility == 'portfolio';
+
+      allow create: if isSignedIn()
+        && isShortId(farmId)
+        && farmHasExactKeys(incoming())
+        && isValidFarmRecord(incoming(), farmId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isEditor();
+
+      allow update: if isSignedIn()
+        && isShortId(farmId)
+        && isValidFarmRecord(incoming(), farmId)
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'crop', 'season', 'region', 'district', 'farmerType', 'soilType',
+          'farmCount', 'area', 'rainfall', 'temp', 'tonnes', 'pricePerTon',
+          'yieldPerHa', 'revenue', 'seedCost', 'fertilizerCost', 'pesticideCost',
+          'laborCost', 'irrigationCost', 'totalCost', 'profit', 'marginPct',
+          'roiPct', 'costPerTon', 'source', 'updatedAt'
+        ])
+        && isEditor();
+
+      allow delete: if isSignedIn()
+        && isShortId(farmId)
+        && isEditor();
+    }
+
+    // ---- /users/{userId} ----
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isBootstrapAdmin());
+      allow list: if isBootstrapAdmin();
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && userHasExactKeys(incoming())
+        && isValidUserProfile(incoming(), userId)
+        && (request.auth.token.email == null || incoming().email == request.auth.token.email)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isBootstrapAdmin() && incoming().role == 'editor')
+          || incoming().role == 'viewer'
+        );
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+          || (isBootstrapAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'displayName', 'updatedAt']))
+        );
+
+      allow delete: if isBootstrapAdmin() && isValidId(userId);
+    }
+
+    // ---- /meta/{metaId} ----
+    match /meta/{metaId} {
+      allow get: if isSignedIn() && isValidId(metaId);
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidId(metaId)
+        && seedMetaHasExactKeys(incoming())
+        && isValidSeedMeta(incoming())
+        && incoming().seededBy == request.auth.uid
+        && incoming().seededAt == request.time
+        && incoming().updatedAt == request.time
+        && isEditor();
+
+      allow update: if isSignedIn()
+        && isValidId(metaId)
+        && isValidSeedMeta(incoming())
+        && incoming().seededBy == existing().seededBy
+        && incoming().seededAt == existing().seededAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['seeded', 'seedVersion', 'recordCount', 'updatedAt'])
+        && isEditor();
+
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Agrify",
+  "description": "10,000-farm agricultural portfolio analytics dashboard with live what-if scenario modeling, cost breakdowns, regional performance, analyst insights, and a searchable 20-column farm dataset.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
